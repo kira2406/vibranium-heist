@@ -8,10 +8,13 @@
     "build": "bunx --bun vite build",
     "preview": "bunx --bun vite preview",
     "validate": "bun run src/validator/cli.ts",
+    "plan": "bun run src/planner/cli.ts",
+    "plan:live": "bun run src/planner/cli.ts --live --theme museum --difficulty 3 --seed 42",
     "test": "bun test"
   },
   "dependencies": {
-    "ajv": "^8.17.1"
+    "ajv": "^8.17.1",
+    "openai": "^5.8.2"
   },
   "devDependencies": {
     "@types/bun": "^1.2.4",

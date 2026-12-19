@@ -1,0 +1,73 @@
+{
+  "id": "museum-heist-level-1",
+  "title": "Museum Heist Level 1",
+  "story": "Players must navigate through a museum's security systems to steal a valuable painting while avoiding guards and lasers.",
+  "chosenMechanics": [
+    "flooded-room",
+    "laser-grid",
+    "patrolling-guard"
+  ],
+  "newMechanics": [],
+  "layoutIdea": "Security corridor with water hazards and patrolling guard.",
+  "layoutBrief": {
+    "rooms": [
+      {
+        "name": "Main Hall",
+        "purpose": "Initial entry point with access to water hazards and lasers.",
+        "contents": [
+          "flooded-room",
+          "laser-grid",
+          "patrolling-guard"
+        ]
+      }
+    ],
+    "lootPlacements": [
+      "behind a laser grid in the Main Hall"
+    ],
+    "exitPlacement": "at the opposite end of the Main Hall",
+    "switchPlacements": [
+      "next to the flooded region",
+      "next to the laser grid"
+    ],
+    "guardPlacements": [
+      "along the patrol path in the Main Hall"
+    ],
+    "laserPlacements": [
+      "across the path leading to the painting"
+    ],
+    "intendedSolutionRoute": [
+      "enter Main Hall",
+      "activate the drain switch to clear flooded tiles",
+      "cross the now walkable path",
+      "disable the laser using the switch",
+      "avoid the patrolling guard's line of sight",
+      "reach the painting and exit"
+    ]
+  },
+  "difficultyNotes": {
+    "targetDifficulty": 3,
+    "summary": "Intermediate level providing challenges with water hazards and timed guards.",
+    "factors": [
+      "Multiple mechanics interacting at once",
+      "Guard patrol timing",
+      "Hazards requiring disabling before traversal"
+    ]
+  },
+  "assetRequests": [
+    {
+      "id": "guard-model",
+      "name": "Museum Guard",
+      "description": "A character model for patrolling guards in the museum."
+    },
+    {
+      "id": "laser-model",
+      "name": "Laser Grid",
+      "description": "Visual representation of the laser grid for the level."
+    },
+    {
+      "id": "water-tile",
+      "name": "Water Tile",
+      "description": "Visual representation of flooded tiles."
+    }
+  ]
+}

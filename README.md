@@ -11,8 +11,9 @@ The engine is **fixed and data-driven**: new content is added via level JSON, me
 - HTML Canvas (no game framework)
 - `bun:test` for tests
 - Ajv (JSON Schema validation for the CLI/validator)
+- OpenAI SDK (`openai`) for the Planner Agent (Structured Outputs)
 
-**Runtime note:** shared engine code in `src/core/` stays free of Bun-specific and Node-specific APIs so it runs in both the browser and the headless validator. Bun APIs (like `Bun.file`) are used only in CLI scripts.
+**Runtime note:** shared engine code in `src/core/` stays free of Bun-specific and Node-specific APIs so it runs in both the browser and the headless validator. Bun APIs (like `Bun.file` / `Bun.write`) are used only in CLI scripts.
 
 ## Project structure
 
@@ -144,6 +145,73 @@ Mechanics compose these primitives. The core simulation is deterministic and DOM
 - **`patrolling-guard`**: guard follows a fixed path each tick and catches the player if the player enters its forward vision cone (or same tile).
 - **`flooded-room`**: water tiles block movement until a linked switch drains a configured region (`water` -> `floor`).
 
+
+## Build
+
+```bash
+bun run build
+```
+
+## Planner Agent (data-only level plans)
+
+The planner invents level plans and new mechanics as **data only**. It never writes engine code and does not change engine logic.
+
+### Setup
+
+1. Install deps:
+   ```bash
+   bun install
+   ```
+2. Copy env template and set your key:
+   ```bash
+   cp .env.example .env
+   # set OPENAI_API_KEY=...
+   # optional: OPENAI_MODEL=gpt-4o-mini
+   ```
+   Bun loads `.env` automatically. The API key is read from env and is never hardcoded or logged.
+
+### Run
+
+```bash
+bun run plan -- --theme museum --difficulty 3 --seed 42
+```
+
+Writes a validated plan to `generated/plans/<id>.json`.
+
+Optional manual live check (makes one real OpenAI call):
+
+```bash
+bun run plan:live
+```
+
+### What it produces (`LevelPlan` JSON)
+
+- `title` and one-line `story`
+- `chosenMechanics` (ids from `mechanics/*.json`)
+- `newMechanics` (0-2 new mechanic definitions, same shape as mechanics, built only from allowed primitives)
+- `layoutBrief` (rooms, loot/exit/switch/guard/laser placement notes, and intended solution route)
+- `difficultyNotes`
+- `assetRequests`
+
+Schema: `schemas/levelPlan.schema.json`. System prompt: `prompts/planner.md`.
+
+### Guardrails (enforced in code)
+
+- Validates the plan against `schemas/levelPlan.schema.json`.
+- Validates each new mechanic against `mechanics/mechanic.schema.json`.
+- Rejects new mechanics that use non-primitive effects (allowed: `move`, `block`, `damage`, `toggle`, `spawn`) or have no counter.
+- Rejects duplicate plans by hash of sorted mechanic ids + layout idea (scans `generated/plans/`).
+- On rejection, feeds exact errors back to the planner and retries (max 3 attempts), then fails clearly.
+
+### LLM wrapper
+
+`src/agents/llm.ts` exposes a small provider-swappable interface:
+
+```ts
+interface LlmClient { generateJson(system, user, schema): Promise<unknown> }
+```
+
+`OpenAiLlmClient` uses OpenAI Structured Outputs (`json_schema`, strict mode), includes the seed in prompt text, retries rate limits with backoff, and retries bad JSON once before failing clearly.
 ## How to add a new mechanic (data-first)
 
 1. **Create a mechanic definition** in `mechanics/<id>.json` following `mechanics/mechanic.schema.json`.

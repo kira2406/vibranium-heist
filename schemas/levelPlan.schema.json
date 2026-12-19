@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vibranium-heist.local/schemas/levelPlan.schema.json",
+  "title": "LevelPlan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "story",
+    "chosenMechanics",
+    "newMechanics",
+    "layoutIdea",
+    "layoutBrief",
+    "difficultyNotes",
+    "assetRequests"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Stable plan id used as filename."
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "story": { "type": "string", "minLength": 1 },
+    "chosenMechanics": {
+      "type": "array",
+      "description": "Mechanic ids chosen from the existing library.",
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" }
+    },
+    "newMechanics": {
+      "type": "array",
+      "description": "0-2 brand new mechanic definitions, built only from allowed primitives.",
+      "maxItems": 2,
+      "items": { "$ref": "#/$defs/newMechanic" }
+    },
+    "layoutIdea": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Short canonical layout concept used for dedupe."
+    },
+    "layoutBrief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rooms", "lootPlacements", "exitPlacement", "switchPlacements", "guardPlacements", "laserPlacements", "intendedSolutionRoute"],
+      "properties": {
+        "rooms": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "purpose", "contents"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "purpose": { "type": "string", "minLength": 1 },
+              "contents": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        },
+        "lootPlacements": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "exitPlacement": { "type": "string", "minLength": 1 },
+        "switchPlacements": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "guardPlacements": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "laserPlacements": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "intendedSolutionRoute": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "difficultyNotes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["targetDifficulty", "summary", "factors"],
+      "properties": {
+        "targetDifficulty": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "summary": { "type": "string", "minLength": 1 },
+        "factors": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "assetRequests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "description"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "newMechanic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "description", "triggers", "effects", "counter"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "description": { "type": "string", "minLength": 1 },
+        "triggers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/trigger" }
+        },
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/effect" }
+        },
+        "counter": { "type": "string", "minLength": 1 }
+      }
+    },
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event", "sourceType", "targetType", "condition"],
+      "properties": {
+        "event": {
+          "type": "string",
+          "enum": ["on_tick", "on_enter_tile", "on_interact", "on_line_of_sight"]
+        },
+        "sourceType": { "type": "string" },
+        "targetType": { "type": "string" },
+        "condition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["prop", "equalsString", "equalsBoolean", "tileIs", "controlsMechanic"],
+          "properties": {
+            "prop": { "type": "string" },
+            "equalsString": { "type": "string" },
+            "equalsBoolean": { "type": "string", "enum": ["", "true", "false"] },
+            "tileIs": { "type": "string" },
+            "controlsMechanic": { "type": "string" }
+          }
+        }
+      }
+    },
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primitive", "target", "params"],
+      "properties": {
+        "primitive": {
+          "type": "string",
+          "enum": ["move", "block", "damage", "toggle", "spawn"]
+        },
+        "target": { "type": "string" },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cause", "property", "via", "mode", "from", "to", "scope", "tileTypes"],
+          "properties": {
+            "cause": { "type": "string" },
+            "property": { "type": "string" },
+            "via": { "type": "string" },
+            "mode": { "type": "string" },
+            "from": { "type": "string" },
+            "to": { "type": "string" },
+            "scope": { "type": "string" },
+            "tileTypes": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    }
+  }
+}

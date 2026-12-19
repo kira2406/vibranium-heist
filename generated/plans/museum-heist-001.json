@@ -1,0 +1,85 @@
+{
+  "id": "museum-heist-001",
+  "title": "Museum Heist: The Laser Vault",
+  "story": "In the depths of the museum lies a treasure vault protected by a series of intricate security systems. Your goal is to navigate through the flooded corridor, avoid the patrolling guard, and disable the deadly laser grid to reach the priceless artifacts.",
+  "chosenMechanics": [
+    "flooded-room",
+    "laser-grid",
+    "patrolling-guard"
+  ],
+  "newMechanics": [],
+  "layoutIdea": "Blocked Corridor with Switches and Patrols",
+  "layoutBrief": {
+    "rooms": [
+      {
+        "name": "Entrance",
+        "purpose": "Entry Point",
+        "contents": [
+          "flooded-room"
+        ]
+      },
+      {
+        "name": "Security Hallway",
+        "purpose": "Main Area with Hazards",
+        "contents": [
+          "patrolling-guard",
+          "laser-grid"
+        ]
+      },
+      {
+        "name": "Vault Room",
+        "purpose": "Final Room with Loot",
+        "contents": [
+          "loot"
+        ]
+      }
+    ],
+    "lootPlacements": [
+      "vault room"
+    ],
+    "exitPlacement": "exit door near the vault room",
+    "switchPlacements": [
+      "drain switch near flooded-room",
+      "laser switch in security hallway"
+    ],
+    "guardPlacements": [
+      "patrol path in security hallway"
+    ],
+    "laserPlacements": [
+      "across the security hallway"
+    ],
+    "intendedSolutionRoute": [
+      "enter entrance",
+      "activate drain switch to clear flooded tiles",
+      "navigate through cleared path",
+      "avoid the patrolling guard's line of sight",
+      "flip the laser switch to disable lasers",
+      "cross to the vault room and collect the loot"
+    ]
+  },
+  "difficultyNotes": {
+    "targetDifficulty": 3,
+    "summary": "Moderate challenge with multiple hazards and a strategic route required.",
+    "factors": [
+      "3 different interacting mechanics",
+      "Moderate timing required for guard and laser avoidance"
+    ]
+  },
+  "assetRequests": [
+    {
+      "id": "flooded-room",
+      "name": "Flooded Room Mechanics",
+      "description": "Tiles that block movement until cleared by a switch."
+    },
+    {
+      "id": "laser-grid",
+      "name": "Laser Grid Mechanics",
+      "description": "Lasers that damage on contact and can be toggled on/off by a switch."
+    },
+    {
+      "id": "patrolling-guard",
+      "name": "Patrolling Guard Mechanics",
+      "description": "Cruises along a path, damaging players in line of sight."
+    }
+  ]
+}
