@@ -4,18 +4,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "validate": "tsx src/validator/cli.ts",
-    "test": "tsx --test tests/*.test.ts"
+    "dev": "bunx --bun vite",
+    "build": "bunx --bun vite build",
+    "preview": "bunx --bun vite preview",
+    "validate": "bun run src/validator/cli.ts",
+    "test": "bun test"
   },
   "dependencies": {
     "ajv": "^8.17.1"
   },
   "devDependencies": {
-    "@types/node": "^22.10.2",
-    "tsx": "^4.19.2",
+    "@types/bun": "^1.2.4",
     "typescript": "^5.7.2",
     "vite": "^6.0.5"
   }

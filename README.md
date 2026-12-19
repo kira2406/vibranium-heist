@@ -6,10 +6,13 @@ The engine is **fixed and data-driven**: new content is added via level JSON, me
 ## Stack
 
 - TypeScript
-- Vite
+- Bun (runtime + package manager)
+- Vite (browser bundle, run through Bun)
 - HTML Canvas (no game framework)
-- Node built-in test runner (`node:test`) via `tsx`
+- `bun:test` for tests
 - Ajv (JSON Schema validation for the CLI/validator)
+
+**Runtime note:** shared engine code in `src/core/` stays free of Bun-specific and Node-specific APIs so it runs in both the browser and the headless validator. Bun APIs (like `Bun.file`) are used only in CLI scripts.
 
 ## Project structure
 
@@ -45,7 +48,7 @@ The engine is **fixed and data-driven**: new content is added via level JSON, me
 │   │   ├── assets.ts
 │   │   └── input.ts
 │   └── validator/             # Headless validator (no DOM)
-│       ├── cli.ts             # npm run validate -- levels/sample.json
+│       ├── cli.ts             # bun run validate -- levels/sample.json
 │       ├── schema-validate.ts
 │       ├── solve.ts           # BFS over (player pos + dynamic state)
 │       └── format.ts
@@ -148,7 +151,7 @@ Mechanics compose these primitives. The core simulation is deterministic and DOM
    - Describe triggers/effects clearly (this is the data contract).
 2. **Reference it from a level** by adding its `id` to `level.mechanics`.
 3. **Configure entities/props** in the level data (e.g. switch `controls`, `controlsMechanic`, `region`, guard `path`, `visionRange`).
-4. **Validate**: `npm run validate -- levels/your-level.json`.
+4. **Validate**: `bun run validate -- levels/your-level.json`.
 
 ### When engine code is required (should be rare)
 

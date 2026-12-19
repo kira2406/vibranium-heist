@@ -1,23 +1,28 @@
-#!/usr/bin/env node
-import path from "node:path";
-import process from "node:process";
+#!/usr/bin/env bun
 import { loadMechanicDefs, validateLevelFile } from "./schema-validate.js";
 import { solveLevel } from "./solve.js";
 import { formatIssues, formatSolveResult } from "./format.js";
 
 function usage(): void {
-  console.log("Usage: npm run validate -- <level.json>");
+  console.log("Usage: bun run validate -- <level.json>");
+}
+
+function resolveArgPath(arg: string): string {
+  if (arg.startsWith("/")) return arg;
+  return new URL(arg, `file://${process.cwd()}/`).pathname;
 }
 
 async function main(): Promise<void> {
-  const arg = process.argv[2];
-  if (!arg || arg === "-h" || arg === "--help") {
+  const args = Bun.argv.slice(2);
+  // Support both: `bun run src/validator/cli.ts levels/sample.json` and `bun run validate -- levels/sample.json`
+  const arg = args.find((a) => a !== "--" && !a.startsWith("-")) ?? (args.includes("--") ? args[args.indexOf("--") + 1] : undefined);
+  if (!arg || args.includes("-h") || args.includes("--help")) {
     usage();
     process.exit(arg ? 0 : 1);
   }
 
-  const levelPath = path.resolve(process.cwd(), arg);
-  const { level, issues } = validateLevelFile(levelPath);
+  const levelPath = resolveArgPath(arg);
+  const { level, issues } = await validateLevelFile(levelPath);
   if (!level || issues.length > 0) {
     console.error(`Level: ${levelPath}`);
     console.error("Result: FAIL");
@@ -26,8 +31,8 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  const mechanicsDir = path.resolve(process.cwd(), "mechanics");
-  const { defs, issues: mechIssues } = loadMechanicDefs(level, mechanicsDir);
+  const mechanicsDir = new URL("../../mechanics/", import.meta.url).pathname;
+  const { defs, issues: mechIssues } = await loadMechanicDefs(level, mechanicsDir);
   if (mechIssues.length > 0) {
     console.error(`Level: ${levelPath}`);
     console.error("Result: FAIL");

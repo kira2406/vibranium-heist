@@ -1,7 +1,5 @@
 import Ajv2020 from "ajv/dist/2020.js";
 import type { ErrorObject } from "ajv";
-import fs from "node:fs";
-import path from "node:path";
 import type { LevelDefinition, MechanicDefinition, ValidationIssue } from "../core/types.js";
 import { semanticValidateLevel } from "../core/level.js";
 
@@ -13,46 +11,60 @@ function formatAjvErrors(errors: ErrorObject[] | null | undefined): ValidationIs
   }));
 }
 
-export function loadJsonFile<T>(filePath: string): T {
-  const raw = fs.readFileSync(filePath, "utf8");
-  return JSON.parse(raw) as T;
+async function loadJsonFile<T>(filePath: string): Promise<T> {
+  // Bun.file is used only in CLI/validator scripts (never in shared engine code).
+  return (await Bun.file(filePath).json()) as T;
 }
 
-export function validateLevelSchema(level: unknown, schemaPath: string): ValidationIssue[] {
-  const schema = loadJsonFile<Record<string, unknown>>(schemaPath);
+async function fileExists(filePath: string): Promise<boolean> {
+  return Bun.file(filePath).exists();
+}
+
+export async function validateLevelSchema(level: unknown, schemaPath: string): Promise<ValidationIssue[]> {
+  const schema = await loadJsonFile<Record<string, unknown>>(schemaPath);
   const ajv = new Ajv2020({ allErrors: true, strict: false });
   const validate = ajv.compile(schema);
   const ok = validate(level);
   return ok ? [] : formatAjvErrors(validate.errors);
 }
 
-export function validateMechanicSchema(mechanic: unknown, schemaPath: string): ValidationIssue[] {
-  const schema = loadJsonFile<Record<string, unknown>>(schemaPath);
+export async function validateMechanicSchema(mechanic: unknown, schemaPath: string): Promise<ValidationIssue[]> {
+  const schema = await loadJsonFile<Record<string, unknown>>(schemaPath);
   const ajv = new Ajv2020({ allErrors: true, strict: false });
   const validate = ajv.compile(schema);
   const ok = validate(mechanic);
   return ok ? [] : formatAjvErrors(validate.errors);
 }
 
-export function loadMechanicDefs(level: LevelDefinition, mechanicsDir: string): { defs: MechanicDefinition[]; issues: ValidationIssue[] } {
+function resolvePath(baseDir: string, relative: string): string {
+  // Use URL resolution (web-standard) instead of node:path.
+  const base = baseDir.startsWith("file://") ? baseDir : `file://${baseDir}`;
+  const normalized = base.endsWith("/") ? base : base + "/";
+  return decodeURIComponent(new URL(relative, normalized).pathname);
+}
+
+export async function loadMechanicDefs(
+  level: LevelDefinition,
+  mechanicsDir: string
+): Promise<{ defs: MechanicDefinition[]; issues: ValidationIssue[] }> {
   const defs: MechanicDefinition[] = [];
   const issues: ValidationIssue[] = [];
-  const schemaPath = path.join(mechanicsDir, "mechanic.schema.json");
+  const schemaPath = resolvePath(mechanicsDir, "mechanic.schema.json");
 
   for (const id of level.mechanics) {
-    const file = path.join(mechanicsDir, `${id}.json`);
-    if (!fs.existsSync(file)) {
+    const file = resolvePath(mechanicsDir, `${id}.json`);
+    if (!(await fileExists(file))) {
       issues.push({ path: `mechanics/${id}`, message: `Mechanic definition file not found: ${file}` });
       continue;
     }
     let raw: unknown;
     try {
-      raw = loadJsonFile<unknown>(file);
+      raw = await loadJsonFile<unknown>(file);
     } catch (err) {
       issues.push({ path: `mechanics/${id}`, message: `Invalid JSON: ${(err as Error).message}` });
       continue;
     }
-    const schemaIssues = validateMechanicSchema(raw, schemaPath);
+    const schemaIssues = await validateMechanicSchema(raw, schemaPath);
     if (schemaIssues.length > 0) {
       issues.push(...schemaIssues.map((i) => ({ path: `mechanics/${id}${i.path}`, message: i.message })));
       continue;
@@ -76,30 +88,37 @@ export function loadMechanicDefs(level: LevelDefinition, mechanicsDir: string): 
   return { defs, issues };
 }
 
-export function validateLevelFile(levelPath: string): {
+export async function validateLevelFile(levelPath: string): Promise<{
   level?: LevelDefinition;
   issues: ValidationIssue[];
-} {
+}> {
   let raw: unknown;
   try {
-    raw = loadJsonFile<unknown>(levelPath);
+    raw = await loadJsonFile<unknown>(levelPath);
   } catch (err) {
     return { issues: [{ path: "", message: `Invalid JSON: ${(err as Error).message}` }] };
   }
 
-  const schemaPath = path.resolve(path.dirname(levelPath), "level.schema.json");
-  // Fallback: when validating from repo root, schema may be in levels/
+  const levelDir = new URL("./", levelPath.startsWith("file://") ? levelPath : `file://${levelPath}`).pathname;
+  // Also try CWD-based locations for convenience.
   const schemaCandidates = [
-    schemaPath,
-    path.resolve(process.cwd(), "levels/level.schema.json"),
-    path.resolve(path.dirname(levelPath), "../levels/level.schema.json")
+    resolvePath(levelDir, "level.schema.json"),
+    resolvePath(process.cwd() + "/", "levels/level.schema.json"),
+    resolvePath(levelDir, "../levels/level.schema.json")
   ];
-  const resolvedSchema = schemaCandidates.find((p) => fs.existsSync(p));
+
+  let resolvedSchema: string | undefined;
+  for (const p of schemaCandidates) {
+    if (await fileExists(p)) {
+      resolvedSchema = p;
+      break;
+    }
+  }
   if (!resolvedSchema) {
     return { issues: [{ path: "", message: `Could not find level.schema.json (tried: ${schemaCandidates.join(", ")})` }] };
   }
 
-  const schemaIssues = validateLevelSchema(raw, resolvedSchema);
+  const schemaIssues = await validateLevelSchema(raw, resolvedSchema);
   if (schemaIssues.length > 0) return { issues: schemaIssues };
 
   const level = raw as LevelDefinition;

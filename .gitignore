@@ -140,3 +140,6 @@ tools/gotestsum.exe.hash
 !packages/typescript/vendor/**/*.txt
 !tsc/testdata/submoduleAccepted.txt
 !tsc/testdata/submoduleTriaged.txt
+# Bun
+# (commit bun.lock; bun.lockb is binary and may appear in some setups)
+# bun.lockb
