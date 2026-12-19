@@ -1,0 +1,13 @@
+{
+  "id": "flooded-room",
+  "description": "Water tiles block movement until a linked switch drains the configured region, turning water into floor.",
+  "triggers": [
+    { "event": "on_enter_tile", "sourceType": "player", "condition": { "tileIs": "water" } },
+    { "event": "on_interact", "sourceType": "player", "targetType": "switch", "condition": { "controlsMechanic": "flooded-room" } }
+  ],
+  "effects": [
+    { "primitive": "block", "target": "player", "params": { "tileTypes": ["water"] } },
+    { "primitive": "toggle", "target": "tiles", "params": { "from": "water", "to": "floor", "scope": "switch.region" } }
+  ],
+  "counter": "Use the drain switch to convert flooded tiles into walkable floor before crossing."
+}

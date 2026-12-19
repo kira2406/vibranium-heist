@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vibranium-heist.local/schemas/mechanic.schema.json",
+  "title": "Vibranium Heist Mechanic Definition",
+  "type": "object",
+  "required": ["id", "description", "triggers", "effects", "counter"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "description": { "type": "string", "minLength": 1 },
+    "counter": { "type": "string", "minLength": 1 },
+    "triggers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["event"],
+        "additionalProperties": false,
+        "properties": {
+          "event": {
+            "type": "string",
+            "enum": ["on_tick", "on_enter_tile", "on_interact", "on_line_of_sight"]
+          },
+          "sourceType": { "type": "string" },
+          "targetType": { "type": "string" },
+          "condition": { "type": "object", "additionalProperties": true }
+        }
+      }
+    },
+    "effects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["primitive"],
+        "additionalProperties": false,
+        "properties": {
+          "primitive": {
+            "type": "string",
+            "enum": ["move", "block", "damage", "toggle", "spawn"]
+          },
+          "target": { "type": "string" },
+          "params": { "type": "object", "additionalProperties": true }
+        }
+      }
+    }
+  }
+}

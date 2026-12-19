@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vibranium Heist</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="hud-header">
+        <h1>Vibranium Heist</h1>
+        <p class="subtitle">Strictly 2D top-down heist prototype</p>
+      </header>
+      <main class="layout">
+        <section class="game-panel">
+          <canvas id="game" width="768" height="576" aria-label="Heist game board" role="img"></canvas>
+        </section>
+        <aside class="side-panel">
+          <div class="hud" id="hud"></div>
+          <div class="legend" id="legend"></div>
+          <div class="help">
+            <h2>Controls</h2>
+            <ul>
+              <li><strong>Move:</strong> Arrow keys / WASD</li>
+              <li><strong>Interact:</strong> E or Space (use switch on your tile)</li>
+              <li><strong>Wait:</strong> Q or . (lets guards/lasers tick)</li>
+              <li><strong>Restart:</strong> R</li>
+            </ul>
+            <p class="note">Turn-based: every action advances one tick. Hover tiles/entities for details.</p>
+          </div>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

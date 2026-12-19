@@ -1,0 +1,13 @@
+{
+  "id": "laser-grid",
+  "description": "Active lasers damage the player on contact. A linked switch toggles the laser off or on.",
+  "triggers": [
+    { "event": "on_tick", "sourceType": "laser", "condition": { "prop": "active", "equals": true } },
+    { "event": "on_interact", "sourceType": "player", "targetType": "switch" }
+  ],
+  "effects": [
+    { "primitive": "damage", "target": "player", "params": { "cause": "laser" } },
+    { "primitive": "toggle", "target": "laser", "params": { "property": "active", "via": "switch.controls" } }
+  ],
+  "counter": "Flip the linked switch to disable the laser before crossing its tile."
+}

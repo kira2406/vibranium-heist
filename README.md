@@ -1,0 +1,165 @@
+# Vibranium Heist (Foundation)
+
+A small, strictly **2D top-down** (grid-based) browser heist game foundation.  
+The engine is **fixed and data-driven**: new content is added via level JSON, mechanic JSON, and assets (not new engine code).
+
+## Stack
+
+- TypeScript
+- Vite
+- HTML Canvas (no game framework)
+- Node built-in test runner (`node:test`) via `tsx`
+- Ajv (JSON Schema validation for the CLI/validator)
+
+## Project structure
+
+```text
+.
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+├── levels/
+│   ├── level.schema.json      # JSON Schema for level files
+│   └── sample.json            # Hand-written museum sample level
+├── mechanics/
+│   ├── mechanic.schema.json   # JSON Schema for mechanic definitions
+│   ├── laser-grid.json
+│   ├── patrolling-guard.json
+│   └── flooded-room.json
+├── src/
+│   ├── main.ts                # Browser entry (DOM): loads level, input, render loop
+│   ├── style.css
+│   ├── core/                  # PURE TS, NO DOM (used by browser + validator)
+│   │   ├── types.ts           # Shared data types
+│   │   ├── rng.ts             # Deterministic seeded RNG (mulberry32)
+│   │   ├── ids.ts             # Grid/state helpers
+│   │   ├── level.ts           # Semantic level validation helpers
+│   │   ├── state.ts           # Initial game state from level data
+│   │   ├── rules.ts           # Primitive operations: move/block/damage/toggle/spawn
+│   │   ├── mechanics.ts       # Fixed interpreter for mechanic defs (data-driven)
+│   │   ├── tick.ts            # Deterministic step(state, action) -> next state
+│   │   └── index.ts
+│   ├── render/                # DOM/Canvas only
+│   │   ├── renderer.ts
+│   │   ├── assets.ts
+│   │   └── input.ts
+│   └── validator/             # Headless validator (no DOM)
+│       ├── cli.ts             # npm run validate -- levels/sample.json
+│       ├── schema-validate.ts
+│       ├── solve.ts           # BFS over (player pos + dynamic state)
+│       └── format.ts
+└── tests/
+    ├── validator.test.ts
+    └── fixtures/
+        ├── solvable-mini.json
+        └── unsolvable-mini.json
+```
+
+## Run
+
+```bash
+npm install
+npm run dev
+```
+
+Then open the local Vite URL (usually `http://localhost:5173`).
+
+### Controls (turn-based)
+
+- **Move:** Arrow keys / WASD (one move = one tick)
+- **Interact:** `E` or `Space` (use a switch on your current tile)
+- **Wait:** `Q` or `.` (advance one tick without moving)
+- **Restart:** `R`
+
+## Validate a level (headless)
+
+```bash
+npm run validate -- levels/sample.json
+```
+
+The validator:
+1. Validates JSON against `levels/level.schema.json` (and mechanic defs against `mechanics/mechanic.schema.json`)
+2. Runs semantic checks (bounds, IDs, references, objective consistency, etc.)
+3. Runs a BFS over `(player position + dynamic game state)` using the **same pure engine** (`step()`)
+4. Confirms: loot reachable, exit reachable after loot, and no safe path requires getting caught (fails on soft-lock/forced-capture)
+5. Prints `PASS`/`FAIL`, reason, visited/expanded states, and the solution path on pass
+
+## Tests
+
+```bash
+npm test
+```
+
+Includes validator unit tests for:
+- a solvable level (returns a solution path)
+- an unsolvable level (fails with a clear reason)
+- the sample museum level (solvable)
+
+## Level format (`levels/*.json`)
+
+Top-level fields:
+
+- `meta`: `id`, `theme`, `difficulty` (1-5), `seed`, `gridWidth`, `gridHeight`, `tileSize`
+- `tiles`: 2D array (row-major: `tiles[y][x]`) of tile IDs: `floor`, `wall`, `water`, `vaultDoor`, `exit`
+- `entities`: array of `{ id, type, x, y, props }`
+  - types: `guard`, `laser`, `camera`, `loot`, `key`, `switch`, `player`
+- `mechanics`: array of mechanic IDs used in the level
+- `objectives`: `{ "steal": [entityIds], "exit": { "x": n, "y": n } }`
+- `assets`: map of asset id -> sprite path/color placeholder (e.g. `#d8d2c6`)
+
+Coordinates are grid cells with origin at top-left (`x` = column, `y` = row).
+
+## Mechanic format (`mechanics/*.json`)
+
+Each mechanic definition is data:
+
+```json
+{
+  "id": "laser-grid",
+  "description": "...",
+  "triggers": [{ "event": "on_tick", "sourceType": "laser" }],
+  "effects": [{ "primitive": "toggle", "target": "laser", "params": { "property": "active" } }],
+  "counter": "..."
+}
+```
+
+### Engine primitives (fixed)
+
+The engine supports only these primitives:
+- `move`
+- `block`
+- `damage`
+- `toggle`
+- `spawn`
+
+Mechanics compose these primitives. The core simulation is deterministic and DOM-free so the validator can reuse it.
+
+## Built-in starter mechanics
+
+- **`laser-grid`**: active lasers damage the player on contact; a linked switch toggles the laser.
+- **`patrolling-guard`**: guard follows a fixed path each tick and catches the player if the player enters its forward vision cone (or same tile).
+- **`flooded-room`**: water tiles block movement until a linked switch drains a configured region (`water` -> `floor`).
+
+## How to add a new mechanic (data-first)
+
+1. **Create a mechanic definition** in `mechanics/<id>.json` following `mechanics/mechanic.schema.json`.
+   - Use only the existing primitives (`move`, `block`, `damage`, `toggle`, `spawn`).
+   - Describe triggers/effects clearly (this is the data contract).
+2. **Reference it from a level** by adding its `id` to `level.mechanics`.
+3. **Configure entities/props** in the level data (e.g. switch `controls`, `controlsMechanic`, `region`, guard `path`, `visionRange`).
+4. **Validate**: `npm run validate -- levels/your-level.json`.
+
+### When engine code is required (should be rare)
+
+The engine is intentionally fixed. Only change engine code if you need:
+- a genuinely new primitive (beyond move/block/damage/toggle/spawn), or
+- a new trigger/evaluation kind that cannot be expressed with existing data + primitives.
+
+If you do extend the engine, keep it generic (data-driven), deterministic, and DOM-free in `src/core/`.
+
+## Design notes
+
+- **Turn-based first:** one player action = one tick. Guards/lasers update each tick.
+- **Real-time later:** keep `step(state, action)` as the authoritative simulation. A real-time mode can be added by running a fixed-timestep scheduler in the DOM layer that emits actions into `step()` (no core logic changes).
+- **Determinism:** core uses a seeded RNG state and pure state transitions; the validator reuses the same engine.

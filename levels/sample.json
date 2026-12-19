@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "id": "museum-01",
+    "theme": "museum",
+    "difficulty": 2,
+    "seed": 42,
+    "gridWidth": 12,
+    "gridHeight": 9,
+    "tileSize": 48
+  },
+  "tiles": [
+    ["wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall"],
+    ["wall","floor","floor","floor","floor","floor","wall","floor","floor","floor","exit","wall"],
+    ["wall","floor","wall","wall","wall","floor","wall","floor","wall","wall","floor","wall"],
+    ["wall","floor","floor","floor","wall","floor","floor","floor","floor","wall","floor","wall"],
+    ["wall","floor","wall","floor","wall","wall","wall","wall","floor","wall","floor","wall"],
+    ["wall","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","wall"],
+    ["wall","floor","wall","floor","floor","floor","wall","floor","wall","wall","floor","wall"],
+    ["wall","floor","floor","floor","water","water","water","floor","floor","floor","floor","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall"]
+  ],
+  "entities": [
+    { "id": "player", "type": "player", "x": 1, "y": 7, "props": { "facing": "right" } },
+
+    { "id": "loot.vibranium", "type": "loot", "x": 10, "y": 5, "props": { "name": "Vibranium Shard" } },
+
+    {
+      "id": "guard.museum-1",
+      "type": "guard",
+      "x": 7,
+      "y": 1,
+      "props": {
+        "facing": "right",
+        "visionRange": 3,
+        "path": [
+          { "x": 7, "y": 1 },
+          { "x": 8, "y": 1 },
+          { "x": 9, "y": 1 },
+          { "x": 8, "y": 1 }
+        ]
+      }
+    },
+
+    {
+      "id": "laser.hall-1",
+      "type": "laser",
+      "x": 8,
+      "y": 5,
+      "props": { "active": true }
+    },
+    {
+      "id": "switch.laser-1",
+      "type": "switch",
+      "x": 7,
+      "y": 7,
+      "props": { "controls": "laser.hall-1" }
+    },
+
+    {
+      "id": "switch.drain-1",
+      "type": "switch",
+      "x": 2,
+      "y": 7,
+      "props": {
+        "controlsMechanic": "flooded-room",
+        "region": [
+          { "x": 4, "y": 7 },
+          { "x": 5, "y": 7 },
+          { "x": 6, "y": 7 }
+        ]
+      }
+    }
+  ],
+  "mechanics": ["laser-grid", "patrolling-guard", "flooded-room"],
+  "objectives": {
+    "steal": ["loot.vibranium"],
+    "exit": { "x": 10, "y": 1 }
+  },
+  "assets": {
+    "tile.floor": "#d8d2c6",
+    "tile.wall": "#3f3a36",
+    "tile.water": "#4a90c8",
+    "tile.vaultDoor": "#8a6a3a",
+    "tile.exit": "#7bc96f",
+    "player": "#2f6fed",
+    "guard": "#d94a4a",
+    "laser": "#ff5fd2",
+    "laserOff": "#7a4f73",
+    "loot": "#f5e663",
+    "switch": "#7ed957",
+    "switchOff": "#5aa443"
+  }
+}

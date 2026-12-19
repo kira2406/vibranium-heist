@@ -1,0 +1,13 @@
+{
+  "id": "patrolling-guard",
+  "description": "A guard moves along a fixed patrol path each tick and catches the player if the player is in its forward vision cone.",
+  "triggers": [
+    { "event": "on_tick", "sourceType": "guard" },
+    { "event": "on_line_of_sight", "sourceType": "guard", "targetType": "player" }
+  ],
+  "effects": [
+    { "primitive": "move", "target": "guard", "params": { "mode": "patrol_path" } },
+    { "primitive": "damage", "target": "player", "params": { "cause": "caught" } }
+  ],
+  "counter": "Watch the patrol route and stay out of the guard's forward line of sight."
+}

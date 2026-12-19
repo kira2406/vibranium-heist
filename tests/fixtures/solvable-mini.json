@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "id": "test-solvable",
+    "theme": "test",
+    "difficulty": 1,
+    "seed": 1,
+    "gridWidth": 5,
+    "gridHeight": 3,
+    "tileSize": 32
+  },
+  "tiles": [
+    ["wall","wall","wall","wall","wall"],
+    ["wall","floor","floor","floor","exit"],
+    ["wall","wall","wall","wall","wall"]
+  ],
+  "entities": [
+    { "id": "player", "type": "player", "x": 1, "y": 1, "props": { "facing": "right" } },
+    { "id": "loot.a", "type": "loot", "x": 2, "y": 1, "props": {} }
+  ],
+  "mechanics": [],
+  "objectives": { "steal": ["loot.a"], "exit": { "x": 4, "y": 1 } },
+  "assets": { "tile.floor": "#ddd", "tile.wall": "#333", "tile.exit": "#7c7" }
+}

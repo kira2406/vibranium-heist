@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vibranium-heist.local/schemas/level.schema.json",
+  "title": "Vibranium Heist Level",
+  "type": "object",
+  "required": ["meta", "tiles", "entities", "mechanics", "objectives", "assets"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["id", "theme", "difficulty", "seed", "gridWidth", "gridHeight", "tileSize"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "theme": { "type": "string", "minLength": 1 },
+        "difficulty": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "seed": { "type": "integer" },
+        "gridWidth": { "type": "integer", "minimum": 1 },
+        "gridHeight": { "type": "integer", "minimum": 1 },
+        "tileSize": { "type": "integer", "minimum": 8 }
+      }
+    },
+    "tiles": {
+      "description": "Row-major 2D grid: tiles[y][x]. Must match meta.gridHeight x meta.gridWidth.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "enum": ["floor", "wall", "water", "vaultDoor", "exit"]
+        }
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entity" }
+    },
+    "mechanics": {
+      "description": "Mechanic definition IDs used by this level (resolved from mechanics/*.json).",
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+      "uniqueItems": true
+    },
+    "objectives": {
+      "type": "object",
+      "required": ["steal", "exit"],
+      "additionalProperties": false,
+      "properties": {
+        "steal": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "exit": { "$ref": "#/$defs/point" }
+      }
+    },
+    "assets": {
+      "description": "Map of asset id to sprite path or color placeholder (e.g. #aabbcc).",
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "object",
+      "required": ["x", "y"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "integer", "minimum": 0 },
+        "y": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "entity": {
+      "type": "object",
+      "required": ["id", "type", "x", "y", "props"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "type": {
+          "type": "string",
+          "enum": ["guard", "laser", "camera", "loot", "key", "switch", "player"]
+        },
+        "x": { "type": "integer", "minimum": 0 },
+        "y": { "type": "integer", "minimum": 0 },
+        "props": {
+          "type": "object",
+          "description": "Mechanic/entity-specific data.",
+          "additionalProperties": true,
+          "properties": {
+            "facing": { "type": "string", "enum": ["up", "down", "left", "right"] },
+            "path": {
+              "description": "Patrol path as ordered grid points.",
+              "type": "array",
+              "items": { "$ref": "#/$defs/point" }
+            },
+            "visionRange": { "type": "integer", "minimum": 1 },
+            "active": { "type": "boolean" },
+            "controls": {
+              "description": "Target entity id(s) this switch controls.",
+              "oneOf": [
+                { "type": "string" },
+                { "type": "array", "items": { "type": "string" } }
+              ]
+            },
+            "controlsMechanic": {
+              "description": "Mechanic id this switch triggers (used for tile-region toggles like flooded-room).",
+              "type": "string"
+            },
+            "region": {
+              "description": "Tile region affected by a toggle (list of points).",
+              "type": "array",
+              "items": { "$ref": "#/$defs/point" }
+            },
+            "color": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
