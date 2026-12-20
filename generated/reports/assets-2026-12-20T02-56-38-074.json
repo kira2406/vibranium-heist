@@ -1,0 +1,225 @@
+{
+  "runId": "2026-12-20T02-56-38-074",
+  "status": "PASS",
+  "dryRun": false,
+  "review": true,
+  "maxImages": null,
+  "items": [
+    {
+      "id": "guard",
+      "kind": "entity",
+      "status": "cached",
+      "file": "guard.png",
+      "prompt": "Top down 2D pixel art game sprite of top-down museum security guard character in a uniform and cap, seen from above. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+      "attempts": [],
+      "issues": []
+    },
+    {
+      "id": "laser",
+      "kind": "entity",
+      "status": "placeholder",
+      "file": "laser.png",
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt": "Top down 2D pixel art game sprite of active red laser emitter beam, glowing hazard beam. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+          "checks": [],
+          "reviewIssues": [
+            "Not strictly 2D top-down; perspective is evident.",
+            "Lacks a readable silhouette."
+          ]
+        },
+        {
+          "attempt": 2,
+          "prompt": "Top down 2D pixel art game sprite of active red laser emitter beam, glowing hazard beam. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Not strictly 2D top-down; perspective is evident.; Lacks a readable silhouette..",
+          "checks": [],
+          "reviewIssues": [
+            "Not a 2D top-down sprite",
+            "No readable silhouette",
+            "Contains gradients or shading instead of flat colors",
+            "Not strictly pixel-art style"
+          ]
+        },
+        {
+          "attempt": 3,
+          "prompt": "Top down 2D pixel art game sprite of active red laser emitter beam, glowing hazard beam. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Not a 2D top-down sprite; No readable silhouette; Contains gradients or shading instead of flat colors; Not strictly pixel-art style.",
+          "checks": [],
+          "reviewIssues": [
+            "Not strictly 2D top-down",
+            "Lacks a readable silhouette",
+            "Uses gradient colors instead of flat colors",
+            "Possible perspective or isometric view"
+          ]
+        }
+      ],
+      "issues": [
+        "Not strictly 2D top-down",
+        "Lacks a readable silhouette",
+        "Uses gradient colors instead of flat colors",
+        "Possible perspective or isometric view"
+      ],
+      "prompt": "Top down 2D pixel art game sprite of active red laser emitter beam, glowing hazard beam. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Not a 2D top-down sprite; No readable silhouette; Contains gradients or shading instead of flat colors; Not strictly pixel-art style."
+    },
+    {
+      "id": "laserOff",
+      "kind": "entity",
+      "status": "cached",
+      "file": "laserOff.png",
+      "prompt": "Top down 2D pixel art game sprite of deactivated laser emitter, dim grey metal device with no beam. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+      "attempts": [],
+      "issues": []
+    },
+    {
+      "id": "loot",
+      "kind": "entity",
+      "status": "cached",
+      "file": "loot.png",
+      "prompt": "Top down 2D pixel art game sprite of glowing gold treasure artifact, radiant golden idol. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+      "attempts": [],
+      "issues": []
+    },
+    {
+      "id": "player",
+      "kind": "entity",
+      "status": "cached",
+      "file": "player.png",
+      "prompt": "Top down 2D pixel art game sprite of top-down adventurer character in a dark jacket, seen from above, ready pose. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+      "attempts": [],
+      "issues": []
+    },
+    {
+      "id": "switch",
+      "kind": "entity",
+      "status": "cached",
+      "file": "switch.png",
+      "prompt": "Top down 2D pixel art game sprite of green floor switch plate, lever switch in the on position. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+      "attempts": [],
+      "issues": []
+    },
+    {
+      "id": "switchOff",
+      "kind": "entity",
+      "status": "cached",
+      "file": "switchOff.png",
+      "prompt": "Top down 2D pixel art game sprite of grey floor switch plate, lever switch in the off position. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+      "attempts": [],
+      "issues": []
+    },
+    {
+      "id": "tile.exit",
+      "kind": "tile",
+      "status": "generated",
+      "file": "tile.exit.png",
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt": "Seamless tileable 2D top-down pixel art texture of exit floor tile with a glowing green chevron arrow pointing the way out. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+          "checks": [
+            "tile does not tile cleanly (edge mismatch 60.6 > 32)"
+          ]
+        },
+        {
+          "attempt": 2,
+          "prompt": "Seamless tileable 2D top-down pixel art texture of exit floor tile with a glowing green chevron arrow pointing the way out. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: tile does not tile cleanly (edge mismatch 60.6 > 32).",
+          "checks": [],
+          "reviewIssues": []
+        }
+      ],
+      "issues": [],
+      "prompt": "Seamless tileable 2D top-down pixel art texture of exit floor tile with a glowing green chevron arrow pointing the way out. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: tile does not tile cleanly (edge mismatch 60.6 > 32)."
+    },
+    {
+      "id": "tile.floor",
+      "kind": "tile",
+      "status": "cached",
+      "file": "tile.floor.png",
+      "prompt": "Seamless tileable 2D top-down pixel art texture of polished stone floor tiles, subtle marble pattern, worn museum gallery floor. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+      "attempts": [],
+      "issues": []
+    },
+    {
+      "id": "tile.wall",
+      "kind": "tile",
+      "status": "placeholder",
+      "file": "tile.wall.png",
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt": "Seamless tileable 2D top-down pixel art texture of dark stone wall blocks, heavy museum wall texture. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+          "checks": [],
+          "reviewIssues": [
+            "Not strictly 2D top-down",
+            "Does not have flat colors and dark outline",
+            "Readable silhouette is not clear"
+          ]
+        },
+        {
+          "attempt": 2,
+          "prompt": "Seamless tileable 2D top-down pixel art texture of dark stone wall blocks, heavy museum wall texture. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Not strictly 2D top-down; Does not have flat colors and dark outline; Readable silhouette is not clear.",
+          "checks": [],
+          "reviewIssues": [
+            "Not strictly 2D top-down; appears to be a texture rather than a sprite."
+          ]
+        },
+        {
+          "attempt": 3,
+          "prompt": "Seamless tileable 2D top-down pixel art texture of dark stone wall blocks, heavy museum wall texture. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Not strictly 2D top-down; appears to be a texture rather than a sprite..",
+          "checks": [],
+          "reviewIssues": [
+            "Not strictly 2D top-down",
+            "Lacks flat colors and dark outline",
+            "Not a readable silhouette"
+          ]
+        }
+      ],
+      "issues": [
+        "Not strictly 2D top-down",
+        "Lacks flat colors and dark outline",
+        "Not a readable silhouette"
+      ],
+      "prompt": "Seamless tileable 2D top-down pixel art texture of dark stone wall blocks, heavy museum wall texture. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Not strictly 2D top-down; appears to be a texture rather than a sprite.."
+    },
+    {
+      "id": "tile.water",
+      "kind": "tile",
+      "status": "placeholder",
+      "file": "tile.water.png",
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt": "Seamless tileable 2D top-down pixel art texture of blue flooded water surface, murky shallow floodwater. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+          "checks": [],
+          "reviewIssues": [
+            "Not a 2D top-down sprite",
+            "Contains elements that are not flat colors",
+            "Silhouette is not clearly readable"
+          ]
+        },
+        {
+          "attempt": 2,
+          "prompt": "Seamless tileable 2D top-down pixel art texture of blue flooded water surface, murky shallow floodwater. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Not a 2D top-down sprite; Contains elements that are not flat colors; Silhouette is not clearly readable.",
+          "checks": [],
+          "reviewIssues": [
+            "Not strictly 2D top-down",
+            "Does not have a readable silhouette",
+            "Does not use flat colors with a dark outline"
+          ]
+        },
+        {
+          "attempt": 3,
+          "prompt": "Seamless tileable 2D top-down pixel art texture of blue flooded water surface, murky shallow floodwater. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Not strictly 2D top-down; Does not have a readable silhouette; Does not use flat colors with a dark outline.",
+          "checks": [],
+          "reviewIssues": [
+            "Does not match description of blue flooded water surface; colors are not clearly identifiable as blue; texture is too murky and not clearly defined as shallow floodwater."
+          ]
+        }
+      ],
+      "issues": [
+        "Does not match description of blue flooded water surface; colors are not clearly identifiable as blue; texture is too murky and not clearly defined as shallow floodwater."
+      ],
+      "prompt": "Seamless tileable 2D top-down pixel art texture of blue flooded water surface, murky shallow floodwater. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Not strictly 2D top-down; Does not have a readable silhouette; Does not use flat colors with a dark outline."
+    }
+  ],
+  "skipped": [],
+  "errors": []
+}

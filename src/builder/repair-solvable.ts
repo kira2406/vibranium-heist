@@ -156,13 +156,14 @@ export function repairSolvable(
           entityMoves: []
         };
         consider(op);
-        if (best && score(best.len) === 0) break outer;
+        const currentBest = best as { len: number } | undefined;
+        if (currentBest && score(currentBest.len) === 0) break outer;
       }
     }
   }
 
   if (!best) return { level, fixes: [], solve: original };
-  const chosen: { op: Op; len: number; solve: SolveResult } = best;
+  const chosen = best as { op: Op; len: number; solve: SolveResult };
   applyOp(level, chosen.op);
   return {
     level,

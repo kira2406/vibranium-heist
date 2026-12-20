@@ -268,7 +268,8 @@ export async function buildLevelFromPlan(input: BuilderInput, deps: BuildLevelDe
       const draft = (await deps.llm.generateJson(
         deps.builderSystemPrompt,
         JSON.stringify(userPayload),
-        deps.levelDraftSchema
+        deps.levelDraftSchema,
+        "builder.buildLevel"
       )) as LevelDraft;
 
       const { level: normalized, issues: normalizeIssues } = normalizeDraftToLevel(draft, plan, { theme, difficulty, seed });

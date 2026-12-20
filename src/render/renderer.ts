@@ -133,6 +133,7 @@ export function renderGame(
     const py = e.y * tileSize;
     const link = links.find((l) => l.switchId === e.id || l.targetEntityIds.includes(e.id));
     drawEntityIcon(ctx, level, e.type, px, py, tileSize, {
+      id: e.id,
       active: e.active,
       facing: e.facing,
       linkColor: options.showSwitchLinks !== false ? link?.color : undefined

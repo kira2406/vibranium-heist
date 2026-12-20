@@ -1,0 +1,308 @@
+{
+  "runId": "2026-12-20T02-42-48-460",
+  "status": "FAIL",
+  "dryRun": false,
+  "review": true,
+  "maxImages": null,
+  "items": [
+    {
+      "id": "guard",
+      "kind": "entity",
+      "status": "placeholder",
+      "file": "guard.png",
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt": "Top down 2D pixel art game sprite of top-down museum security guard character in a uniform and cap, seen from above. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 2,
+          "prompt": "Top down 2D pixel art game sprite of top-down museum security guard character in a uniform and cap, seen from above. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 3,
+          "prompt": "Top down 2D pixel art game sprite of top-down museum security guard character in a uniform and cap, seen from above. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        }
+      ],
+      "issues": [
+        "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+      ],
+      "prompt": "Top down 2D pixel art game sprite of top-down museum security guard character in a uniform and cap, seen from above. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist.."
+    },
+    {
+      "id": "laser",
+      "kind": "entity",
+      "status": "placeholder",
+      "file": "laser.png",
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt": "Top down 2D pixel art game sprite of active red laser emitter beam, glowing hazard beam. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 2,
+          "prompt": "Top down 2D pixel art game sprite of active red laser emitter beam, glowing hazard beam. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 3,
+          "prompt": "Top down 2D pixel art game sprite of active red laser emitter beam, glowing hazard beam. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        }
+      ],
+      "issues": [
+        "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+      ],
+      "prompt": "Top down 2D pixel art game sprite of active red laser emitter beam, glowing hazard beam. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist.."
+    },
+    {
+      "id": "laserOff",
+      "kind": "entity",
+      "status": "placeholder",
+      "file": "laserOff.png",
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt": "Top down 2D pixel art game sprite of deactivated laser emitter, dim grey metal device with no beam. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 2,
+          "prompt": "Top down 2D pixel art game sprite of deactivated laser emitter, dim grey metal device with no beam. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 3,
+          "prompt": "Top down 2D pixel art game sprite of deactivated laser emitter, dim grey metal device with no beam. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        }
+      ],
+      "issues": [
+        "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+      ],
+      "prompt": "Top down 2D pixel art game sprite of deactivated laser emitter, dim grey metal device with no beam. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist.."
+    },
+    {
+      "id": "loot",
+      "kind": "entity",
+      "status": "placeholder",
+      "file": "loot.png",
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt": "Top down 2D pixel art game sprite of glowing gold treasure artifact, radiant golden idol. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 2,
+          "prompt": "Top down 2D pixel art game sprite of glowing gold treasure artifact, radiant golden idol. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 3,
+          "prompt": "Top down 2D pixel art game sprite of glowing gold treasure artifact, radiant golden idol. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        }
+      ],
+      "issues": [
+        "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+      ],
+      "prompt": "Top down 2D pixel art game sprite of glowing gold treasure artifact, radiant golden idol. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist.."
+    },
+    {
+      "id": "player",
+      "kind": "entity",
+      "status": "placeholder",
+      "file": "player.png",
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt": "Top down 2D pixel art game sprite of top-down adventurer character in a dark jacket, seen from above, ready pose. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 2,
+          "prompt": "Top down 2D pixel art game sprite of top-down adventurer character in a dark jacket, seen from above, ready pose. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 3,
+          "prompt": "Top down 2D pixel art game sprite of top-down adventurer character in a dark jacket, seen from above, ready pose. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        }
+      ],
+      "issues": [
+        "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+      ],
+      "prompt": "Top down 2D pixel art game sprite of top-down adventurer character in a dark jacket, seen from above, ready pose. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist.."
+    },
+    {
+      "id": "switch",
+      "kind": "entity",
+      "status": "placeholder",
+      "file": "switch.png",
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt": "Top down 2D pixel art game sprite of green floor switch plate, lever switch in the on position. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 2,
+          "prompt": "Top down 2D pixel art game sprite of green floor switch plate, lever switch in the on position. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 3,
+          "prompt": "Top down 2D pixel art game sprite of green floor switch plate, lever switch in the on position. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        }
+      ],
+      "issues": [
+        "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+      ],
+      "prompt": "Top down 2D pixel art game sprite of green floor switch plate, lever switch in the on position. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist.."
+    },
+    {
+      "id": "switchOff",
+      "kind": "entity",
+      "status": "placeholder",
+      "file": "switchOff.png",
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt": "Top down 2D pixel art game sprite of grey floor switch plate, lever switch in the off position. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 2,
+          "prompt": "Top down 2D pixel art game sprite of grey floor switch plate, lever switch in the off position. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 3,
+          "prompt": "Top down 2D pixel art game sprite of grey floor switch plate, lever switch in the off position. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        }
+      ],
+      "issues": [
+        "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+      ],
+      "prompt": "Top down 2D pixel art game sprite of grey floor switch plate, lever switch in the off position. Flat colors, 1px dark outline, limited palette of 24 colors, centered, single object, solid magenta (#FF00FF) background, no text, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist.."
+    },
+    {
+      "id": "tile.exit",
+      "kind": "tile",
+      "status": "placeholder",
+      "file": "tile.exit.png",
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt": "Seamless tileable 2D top-down pixel art texture of exit floor tile with a glowing green chevron arrow pointing the way out. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 2,
+          "prompt": "Seamless tileable 2D top-down pixel art texture of exit floor tile with a glowing green chevron arrow pointing the way out. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 3,
+          "prompt": "Seamless tileable 2D top-down pixel art texture of exit floor tile with a glowing green chevron arrow pointing the way out. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        }
+      ],
+      "issues": [
+        "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+      ],
+      "prompt": "Seamless tileable 2D top-down pixel art texture of exit floor tile with a glowing green chevron arrow pointing the way out. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist.."
+    },
+    {
+      "id": "tile.floor",
+      "kind": "tile",
+      "status": "placeholder",
+      "file": "tile.floor.png",
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt": "Seamless tileable 2D top-down pixel art texture of polished stone floor tiles, subtle marble pattern, worn museum gallery floor. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 2,
+          "prompt": "Seamless tileable 2D top-down pixel art texture of polished stone floor tiles, subtle marble pattern, worn museum gallery floor. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 3,
+          "prompt": "Seamless tileable 2D top-down pixel art texture of polished stone floor tiles, subtle marble pattern, worn museum gallery floor. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        }
+      ],
+      "issues": [
+        "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+      ],
+      "prompt": "Seamless tileable 2D top-down pixel art texture of polished stone floor tiles, subtle marble pattern, worn museum gallery floor. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist.."
+    },
+    {
+      "id": "tile.wall",
+      "kind": "tile",
+      "status": "placeholder",
+      "file": "tile.wall.png",
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt": "Seamless tileable 2D top-down pixel art texture of dark stone wall blocks, heavy museum wall texture. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 2,
+          "prompt": "Seamless tileable 2D top-down pixel art texture of dark stone wall blocks, heavy museum wall texture. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 3,
+          "prompt": "Seamless tileable 2D top-down pixel art texture of dark stone wall blocks, heavy museum wall texture. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        }
+      ],
+      "issues": [
+        "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+      ],
+      "prompt": "Seamless tileable 2D top-down pixel art texture of dark stone wall blocks, heavy museum wall texture. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist.."
+    },
+    {
+      "id": "tile.water",
+      "kind": "tile",
+      "status": "placeholder",
+      "file": "tile.water.png",
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt": "Seamless tileable 2D top-down pixel art texture of blue flooded water surface, murky shallow floodwater. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise.",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 2,
+          "prompt": "Seamless tileable 2D top-down pixel art texture of blue flooded water surface, murky shallow floodwater. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        },
+        {
+          "attempt": 3,
+          "prompt": "Seamless tileable 2D top-down pixel art texture of blue flooded water surface, murky shallow floodwater. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist..",
+          "error": "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+        }
+      ],
+      "issues": [
+        "Image generation failed: 400 The model 'gpt-image-1' does not exist."
+      ],
+      "prompt": "Seamless tileable 2D top-down pixel art texture of blue flooded water surface, murky shallow floodwater. It must fill the entire square frame edge to edge and tile cleanly on all sides. Flat colors, limited palette of 24 colors, no text, no watermark, no shadow, no perspective. Strictly 2D top down view. No perspective, no isometric view, no 3D shading. Pixel art look, flat shading, 1 pixel dark outline (#1e1e28). Readability colors: hazards warm (red/orange), switches green, loot yellow/gold, water blue. Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object. Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items. No text, no letters, no watermark, no drop shadow. Entities fit inside one tile unless the request says otherwise. Fix these problems from the previous attempt: Image generation failed: 400 The model 'gpt-image-1' does not exist.."
+    }
+  ],
+  "skipped": [],
+  "errors": []
+}

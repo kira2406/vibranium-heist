@@ -12,11 +12,14 @@
     "plan:live": "bun run src/planner/cli.ts --live --theme museum --difficulty 3 --seed 42",
     "build-level": "bun run src/builder/cli.ts",
     "generate": "bun run src/generate/cli.ts",
-    "test": "bun test"
+    "test": "bun test",
+    "assets": "bun run src/assets/cli.ts"
   },
   "dependencies": {
     "ajv": "^8.17.1",
-    "openai": "^5.8.2"
+    "langsmith": "^0.16.1",
+    "openai": "^5.8.2",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@types/bun": "^1.2.4",

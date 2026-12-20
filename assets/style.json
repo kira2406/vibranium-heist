@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "view": "Strictly 2D top down view. No perspective, no isometric view, no 3D shading.",
+  "style": "Pixel art look, flat shading, 1 pixel dark outline (#1e1e28).",
+  "tileSize": 32,
+  "palette": [
+    "#1e1e28", "#ffffff", "#e8e8e8", "#9aa3ad",
+    "#3a3a44", "#5a5a66", "#8a7f6a", "#c8c0b0",
+    "#8a6a3a", "#c9a86a",
+    "#1f5fa8", "#3a8fd6",
+    "#8f2432", "#d64545", "#f2792f",
+    "#f2e36a", "#f2c14e",
+    "#2f7d32", "#55cc66", "#7ed957",
+    "#2f7df6",
+    "#6a3fb5", "#9b6dd6", "#7a4f73"
+  ],
+  "themePalettes": {
+    "museum": {
+      "description": "Muted warm gallery tones with gold accents; high contrast between floor, walls and hazards.",
+      "floor": "#c8c0b0", "wall": "#5a5a66", "accent": "#c9a86a", "hazard": "#d64545"
+    },
+    "bank": {
+      "description": "Cool institutional greys and greens; marble-like floors, dark steel walls.",
+      "floor": "#9aa3ad", "wall": "#3a3a44", "accent": "#55cc66", "hazard": "#f2792f"
+    },
+    "vault": {
+      "description": "Dark chambers with purple metal accents; hazards stay warm and readable.",
+      "floor": "#3a3a44", "wall": "#1e1e28", "accent": "#9b6dd6", "hazard": "#d64545"
+    }
+  },
+  "readability": {
+    "hazard": "warm colors (red, orange)",
+    "switch": "green",
+    "loot": "yellow or gold",
+    "water": "blue",
+    "player": "blue",
+    "note": "Keep these consistent so players can read the game at a glance."
+  },
+  "kindRules": {
+    "tile": "Seamless tileable texture filling the entire square frame edge to edge, no border, no background margin, no single centered object.",
+    "entity": "Single character or object centered in the frame with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed.",
+    "icon": "Single centered object with margin on all sides, drawn on a solid magenta (#FF00FF) background that will be removed."
+  },
+  "rules": [
+    "Original art only. Never mention or imitate any copyrighted character, logo, or brand. Describe generic objects only (for example 'glowing purple metal shard'), not franchise items.",
+    "No text, no letters, no watermark, no drop shadow.",
+    "Entities fit inside one tile unless the request says otherwise."
+  ]
+}

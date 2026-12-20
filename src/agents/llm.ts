@@ -1,7 +1,8 @@
 import OpenAI from "openai";
+import { createTracerFromEnv, type Tracer } from "./tracing.js";
 
 export interface LlmClient {
-  generateJson(system: string, user: string, schema: Record<string, unknown>): Promise<unknown>;
+  generateJson(system: string, user: string, schema: Record<string, unknown>, traceName?: string): Promise<unknown>;
 }
 
 export const DEFAULT_OPENAI_MODEL = "gpt-4o-mini";
@@ -11,6 +12,7 @@ export interface OpenAiLlmOptions {
   model?: string;
   maxRetries?: number;
   timeoutMs?: number;
+  tracer?: Tracer;
 }
 
 type JsonSchemaFormat = {
@@ -36,6 +38,7 @@ export class OpenAiLlmClient implements LlmClient {
   private client: OpenAI;
   private model: string;
   private maxRetries: number;
+  private tracer: Tracer;
 
   constructor(options: OpenAiLlmOptions = {}) {
     const apiKey = options.apiKey ?? process.env.OPENAI_API_KEY;
@@ -46,9 +49,40 @@ export class OpenAiLlmClient implements LlmClient {
     this.client = new OpenAI({ apiKey, timeout: options.timeoutMs ?? 60_000 });
     this.model = options.model ?? process.env.OPENAI_MODEL ?? DEFAULT_OPENAI_MODEL;
     this.maxRetries = options.maxRetries ?? 3;
+    this.tracer = options.tracer ?? createTracerFromEnv();
   }
 
-  async generateJson(system: string, user: string, schema: Record<string, unknown>): Promise<unknown> {
+  async generateJson(
+    system: string,
+    user: string,
+    schema: Record<string, unknown>,
+    traceName = "llm.generateJson"
+  ): Promise<unknown> {
+    return this.tracer.trace(
+      traceName,
+      "llm",
+      {
+        model: this.model,
+        system_prompt: system,
+        user_prompt: user,
+        schema_name: (schema as { title?: string } | undefined)?.title ?? "level_plan"
+      },
+      { model: this.model, provider: "openai" },
+      async (record) => {
+        const result = await this.generateJsonInner(system, user, schema);
+        record({
+          output: result,
+          output_keys:
+            result && typeof result === "object" && !Array.isArray(result)
+              ? Object.keys(result as Record<string, unknown>)
+              : undefined
+        });
+        return result;
+      }
+    );
+  }
+
+  private async generateJsonInner(system: string, user: string, schema: Record<string, unknown>): Promise<unknown> {
     const responseFormat: JsonSchemaFormat = {
       type: "json_schema",
       json_schema: {

@@ -1,4 +1,5 @@
 import { entityColor, tileColor } from "./assets.js";
+import { getSprite } from "./sprites.js";
 import type { Direction, GameState, LevelDefinition, Point, TileId } from "../core/types.js";
 
 export interface TileDef {
@@ -131,6 +132,22 @@ export function drawTileIcon(
   y: number,
   size: number
 ): void {
+  // Generated sprite (if any) replaces the colored tile; fallback is the shapes below.
+  try {
+    const sprite = getSprite(`tile.${tileId}`);
+    if (sprite) {
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(sprite.image, x, y, size, size);
+      ctx.strokeStyle = "rgba(0,0,0,0.15)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x + 0.5, y + 0.5, size - 1, size - 1);
+      ctx.restore();
+      return;
+    }
+  } catch {
+    // Fall through to colored shapes.
+  }
   ctx.save();
   ctx.fillStyle = tileColor(level, tileId);
   ctx.fillRect(x, y, size, size);
@@ -166,6 +183,8 @@ export interface EntityIconOptions {
   facing?: Direction;
   linkColor?: string;
   scale?: number;
+  /** Entity instance id, used for per-entity sprite lookup. */
+  id?: string;
 }
 
 export function drawEntityIcon(
@@ -183,6 +202,30 @@ export function drawEntityIcon(
   const inner = size - pad * 2;
   const cx = x + size / 2;
   const cy = y + size / 2;
+
+  // Generated sprite (if any): per-entity id, then inactive variant, then type.
+  try {
+    const keys = [
+      opts.id,
+      !active && type === "laser" ? "laserOff" : undefined,
+      !active && type === "switch" ? "switchOff" : undefined,
+      type,
+      `entity.${type}`
+    ].filter((k): k is string => !!k);
+    for (const key of keys) {
+      const sprite = getSprite(key);
+      if (sprite) {
+        const drawSize = size * sprite.tiles;
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(sprite.image, cx - drawSize / 2, cy - drawSize / 2, drawSize, drawSize);
+        ctx.restore();
+        return;
+      }
+    }
+  } catch {
+    // Fall through to colored shapes.
+  }
 
   ctx.save();
 

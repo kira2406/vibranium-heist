@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vibranium Heist — Asset Debug</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 16px; background: #f4efe4; color: #222; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+      .card { background: #fffdf6; border: 1px solid #cbbf9f; border-radius: 6px; padding: 10px; }
+      .card img { width: 96px; height: 96px; image-rendering: pixelated; background: repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 0 0/16px 16px; border: 1px solid #999; }
+      .badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: #ddd; }
+      .badge.generated { background: #bfe3ff; } .badge.approved { background: #b7e7b7; }
+      .badge.rejected { background: #f3b8b8; } .badge.placeholder { background: #f7e3a1; }
+      .prompt { font-size: 11px; color: #555; max-height: 64px; overflow: auto; }
+      button { margin-right: 6px; }
+    </style>
+  </head>
+  <body>
+    <h1>Asset Debug</h1>
+    <p>Every asset in <code>assets/manifest.json</code>. Approve/Reject writes the new status back to the manifest (dev server only). Checkerboard = transparency.</p>
+    <div id="debug-error" style="color:#b00020"></div>
+    <div id="debug-grid" class="grid"></div>
+    <script type="module" src="/src/assets-debug.ts"></script>
+  </body>
+</html>

@@ -36,7 +36,8 @@ export async function planLevelWithDeps(input: PlannerInput, deps: PlanLevelDeps
     const raw = await deps.llm.generateJson(
       deps.systemPrompt,
       JSON.stringify(userPayload),
-      deps.levelPlanSchema
+      deps.levelPlanSchema,
+      "planner.planLevel"
     );
 
     const { issues, normalizedMechanics, planHash } = await validatePlan(raw, input, {

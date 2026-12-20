@@ -281,3 +281,37 @@ If you do extend the engine, keep it generic (data-driven), deterministic, and D
 - **Turn-based first:** one player action = one tick. Guards/lasers update each tick.
 - **Real-time later:** keep `step(state, action)` as the authoritative simulation. A real-time mode can be added by running a fixed-timestep scheduler in the DOM layer that emits actions into `step()` (no core logic changes).
 - **Determinism:** core uses a seeded RNG state and pure state transitions; the validator reuses the same engine.
+
+## Asset Generator Agent (sprites & tiles)
+
+Generates 2D pixel-art sprites/tiles for asset ids that have no file yet. Data only — it never changes engine code. Style guide: `assets/style.json` (strictly top-down, 24-color palette, readability colors: hazards warm, switches green, loot gold, water blue). Registry: `assets/manifest.json`.
+
+```bash
+# dry run: print the prompts that would be sent (no API calls, no key needed)
+bun run assets -- --id loot.vibranium --description "glowing purple metal shard" --dry-run
+
+# generate missing assets for a level (from its builder report)
+bun run assets -- --from-report generated/reports/<id>.json
+
+# or straight from a plan's assetRequests
+bun run assets -- --plan generated/plans/<id>.json
+
+# flags: --review (vision check + retry), --max-images N (hard cap), --force (regenerate approved)
+```
+
+Outputs: `assets/generated/<id>.png` (exact tile size, magenta background removed, palette-quantized; tiles stay opaque and must pass an edge-match check), updated `assets/manifest.json` (`generated | approved | rejected | placeholder`), and `generated/reports/assets-<runId>.json`. After 3 failed attempts a deterministic letter placeholder is written (`status: placeholder`) so the game still runs. Results are cached by final-prompt hash in `assets/cache/`. Set `OPENAI_IMAGE_MODEL` in `.env` to override the default image model.
+
+Generated/approved sprites are used by the renderer automatically (missing/broken sprites fall back to colored shapes). To review assets, run `bun run dev` and open `/debug.html` — Approve/Reject there writes the status back to the manifest.
+
+## LangSmith tracing (optional)
+
+All OpenAI calls made by the planner, builder, and asset agent are traced to LangSmith when a key is configured — one run per call (`planner.planLevel`, `builder.buildLevel`, `assets.generateImage`, `assets.reviewImage`) with model, prompts, schema, outputs, and errors.
+
+```bash
+# in .env (see .env.example)
+LANGSMITH_API_KEY=ls-...
+LANGSMITH_PROJECT=vibranium-heist
+# LANGSMITH_TRACING=false   # explicitly disable
+```
+
+Tracing is **fail-open**: if LangSmith is unreachable or misconfigured, generation continues and a one-time warning is printed. With no key set, tracing is a no-op. The LangSmith/OpenAI keys are read from env and never logged. Tests never touch the network (the tracer is injected/mocked there).

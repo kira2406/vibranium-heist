@@ -5,6 +5,7 @@ import { bindKeyboard } from "./render/input.js";
 import { renderGame, renderHud } from "./render/renderer.js";
 import { renderLegend } from "./render/legend.js";
 import { attachTooltip } from "./render/tooltip.js";
+import { registerSprite } from "./render/sprites.js";
 
 interface LevelEntry {
   stem: string;
@@ -136,6 +137,33 @@ function restart(): void {
 }
 
 bindKeyboard((action) => handleAction(action));
+
+// Generated sprites from assets/manifest.json (generated/approved only).
+// Missing/broken sprites fall back to the colored shapes in the renderer.
+try {
+  const manifestMod = globJsonData(
+    (import.meta.glob("../assets/manifest.json", { eager: true }) as Record<string, unknown>)[
+      Object.keys(import.meta.glob("../assets/manifest.json", { eager: true }))[0]
+    ]
+  ) as { assets?: Array<{ id: string; file: string | null; tileSize: number; status: string }> };
+  const spriteUrls = import.meta.glob("../assets/generated/*.png", {
+    eager: true,
+    query: "?url",
+    import: "default"
+  }) as Record<string, string>;
+  const urlByFile = new Map<string, string>();
+  for (const [path, url] of Object.entries(spriteUrls)) {
+    // Vite glob keys carry a query suffix (e.g. "guard.png?import&url") — strip it.
+    urlByFile.set((path.split("/").pop() ?? path).split("?")[0], url as unknown as string);
+  }
+  for (const entry of manifestMod.assets ?? []) {
+    if ((entry.status !== "generated" && entry.status !== "approved") || !entry.file) continue;
+    const url = urlByFile.get(entry.file.split("/").pop() ?? entry.file);
+    if (url) registerSprite(entry.id, url, entry.tileSize, level.meta.tileSize, () => draw());
+  }
+} catch {
+  // No manifest/sprites: colored shapes are used.
+}
 
 window.addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() === "r") {
