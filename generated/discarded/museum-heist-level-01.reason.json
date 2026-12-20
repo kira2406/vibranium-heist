@@ -1,0 +1,15 @@
+{
+  "id": "museum-heist-level-01",
+  "levelId": "museum-heist-level-01",
+  "decision": "DISCARD",
+  "reason": "Hard gate failed (no-rejected-assets): rejected required asset(s): tile.wall, tile.water",
+  "failedGates": [
+    {
+      "name": "no-rejected-assets",
+      "pass": false,
+      "detail": "rejected required asset(s): tile.wall, tile.water"
+    }
+  ],
+  "overallScore": 0,
+  "at": "2026-12-20T03:31:44.479Z"
+}

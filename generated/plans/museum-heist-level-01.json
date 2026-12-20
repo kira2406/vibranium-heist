@@ -1,0 +1,72 @@
+{
+  "id": "museum-heist-level-01",
+  "title": "Museum Heist: Laser and Patrol",
+  "story": "You must retrieve the precious artifact located in the museum's restricted section while avoiding the patrolling guard and deadly lasers.",
+  "chosenMechanics": [
+    "laser-grid",
+    "patrolling-guard",
+    "flooded-room"
+  ],
+  "newMechanics": [],
+  "layoutIdea": "lasers with guard patrol in a waterlogged room",
+  "layoutBrief": {
+    "rooms": [
+      {
+        "name": "Restricted Section",
+        "purpose": "Artifact Retrieval",
+        "contents": [
+          "water",
+          "patrolling guard",
+          "laser"
+        ]
+      }
+    ],
+    "lootPlacements": [
+      "artifact"
+    ],
+    "exitPlacement": "south exit of Restricted Section",
+    "switchPlacements": [
+      "drain switch for water",
+      "toggle switch for lasers"
+    ],
+    "guardPlacements": [
+      "guard along the laser path"
+    ],
+    "laserPlacements": [
+      "across the entry point of the room, intersecting path of guard"
+    ],
+    "intendedSolutionRoute": [
+      "enter from north",
+      "use drain switch to clear water",
+      "avoid guard's line of sight while crossing",
+      "toggle the laser switch to disable lasers",
+      "retrieve the artifact"
+    ]
+  },
+  "difficultyNotes": {
+    "targetDifficulty": 2,
+    "summary": "Moderate complexity due to multi-mechanic interactions and timing.",
+    "factors": [
+      "two dangerous mechanics (lasers and guard)",
+      "requires switch manipulation",
+      "tight timing around guard patrol"
+    ]
+  },
+  "assetRequests": [
+    {
+      "id": "museum-guard",
+      "name": "Museum Guard",
+      "description": "A guard that patrols and can catch the player if seen."
+    },
+    {
+      "id": "museum-laser",
+      "name": "Laser Beam",
+      "description": "A grid of lasers that damages the player on contact."
+    },
+    {
+      "id": "museum-drain-switch",
+      "name": "Drain Switch",
+      "description": "A switch that drains water in the room to make it passable."
+    }
+  ]
+}

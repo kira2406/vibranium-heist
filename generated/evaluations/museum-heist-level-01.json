@@ -1,0 +1,105 @@
+{
+  "id": "museum-heist-level-01",
+  "levelId": "museum-heist-level-01",
+  "planId": "museum-heist-level-01",
+  "scores": {
+    "metrics": 0,
+    "judge": null,
+    "overall": 0
+  },
+  "metrics": {
+    "solutionLength": null,
+    "distinctSolutions": 0,
+    "pathForks": 0,
+    "mechanicsUsed": [],
+    "deadMechanics": [],
+    "dangerExposure": {
+      "inGuardVisionTicks": 0,
+      "nearLaserTicks": 0,
+      "total": 0
+    },
+    "slack": null,
+    "deadEnds": {
+      "count": 0,
+      "pct": 0
+    },
+    "unreachableFloor": {
+      "count": 0,
+      "pct": 0
+    },
+    "botWinRates": {
+      "random": 0,
+      "greedy": 0,
+      "solver": 0
+    },
+    "botResults": {
+      "random": {
+        "episodes": 0,
+        "wins": 0,
+        "winRate": 0
+      },
+      "greedy": {
+        "episodes": 0,
+        "wins": 0,
+        "winRate": 0
+      },
+      "solver": {
+        "episodes": 0,
+        "wins": 0,
+        "winRate": 0
+      }
+    },
+    "difficultyEstimate": 2,
+    "difficultyComponents": {
+      "length": 0,
+      "danger": 0,
+      "slack": 0,
+      "bots": 0
+    },
+    "requestedDifficulty": 2,
+    "difficultyMismatch": 0,
+    "variety": {
+      "bestSimilarity": null,
+      "nearestKeptId": null,
+      "identicalMechanicComboKeptIds": [],
+      "mechanicUsageAcrossKept": {},
+      "overusedMechanics": [],
+      "neverUsedMechanics": [],
+      "similarityPenalty": 0
+    }
+  },
+  "hardGates": [
+    {
+      "name": "validator",
+      "pass": true,
+      "detail": "Solvable in 13 action(s)."
+    },
+    {
+      "name": "uses-plan-mechanic",
+      "pass": true,
+      "detail": "uses flooded-room, laser-grid, patrolling-guard"
+    },
+    {
+      "name": "no-rejected-assets",
+      "pass": false,
+      "detail": "rejected required asset(s): tile.wall, tile.water"
+    },
+    {
+      "name": "not-duplicate-of-kept",
+      "pass": true,
+      "detail": "layout hash f3cea282 not in kept set"
+    }
+  ],
+  "judge": null,
+  "decision": "DISCARD",
+  "feedback": [
+    "Hard gate failed (no-rejected-assets): rejected required asset(s): tile.wall, tile.water"
+  ],
+  "revisionHistory": [],
+  "createdAt": "2026-12-20T03:31:44.479Z",
+  "humanVerdict": {
+    "verdict": "rejected",
+    "note": "the space is too cramped and the gaurd just keeps going up and down as in all other levels",
+    "at": "2026-12-20T03:34:05.321Z"
+  }
+}

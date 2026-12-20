@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 import { planLevelWithDeps } from "../agents/planner.js";
 import { OpenAiLlmClient } from "../agents/llm.js";
-import { collectExistingPlanHashes } from "../planner/dedupe.js";
+import { collectExistingPlanHashes, makeUniquePlanId } from "../planner/dedupe.js";
 import type { PlannerInput } from "../planner/types.js";
 import type { MechanicDefinition } from "../core/types.js";
 import { buildLevelFromPlan } from "../agents/builder.js";
@@ -117,6 +117,7 @@ async function main(): Promise<void> {
     maxAttempts: 3
   });
 
+  planResult.plan.id = await makeUniquePlanId(planResult.plan.id, plansDir);
   await Bun.write(`${plansDir}/${planResult.plan.id}.json`, JSON.stringify(planResult.plan, null, 2) + "\n");
   console.log(`Plan written: ${plansDir}/${planResult.plan.id}.json`);
 

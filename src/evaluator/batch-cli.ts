@@ -3,7 +3,7 @@ import { planLevelWithDeps } from "../agents/planner.js";
 import { buildLevelFromPlan } from "../agents/builder.js";
 import { evaluateLevel } from "../agents/evaluator.js";
 import { OpenAiLlmClient } from "../agents/llm.js";
-import { collectExistingPlanHashes } from "../planner/dedupe.js";
+import { collectExistingPlanHashes, makeUniquePlanId } from "../planner/dedupe.js";
 import { BunBuilderIo } from "../builder/bun-io.js";
 import { BunAssetIo } from "../assets/bun-io.js";
 import { generateAssets } from "../agents/assets.js";
@@ -129,6 +129,7 @@ async function main(): Promise<void> {
         maxAttempts: 3
       });
       existingHashes.add(planResult.planHash);
+      planResult.plan.id = await makeUniquePlanId(planResult.plan.id, `${generatedRoot}/plans`);
       await Bun.write(
         `${generatedRoot}/plans/${planResult.plan.id}.json`,
         JSON.stringify(planResult.plan, null, 2) + "\n"

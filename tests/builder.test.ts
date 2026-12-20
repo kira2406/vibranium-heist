@@ -476,6 +476,38 @@ describe("builder agent", () => {
     expect(solve.solvable).toBe(true);
   });
 
+  test("level id collision with an earlier generated level gets a unique suffix instead of overwriting", async () => {
+    const io = await baseIo();
+    // Pre-seed an earlier level with the same meta.id but different tiles.
+    const existing: any = {
+      meta: { id: "museum-test-plan", theme: "museum", difficulty: 2, seed: 1, gridWidth: 9, gridHeight: 6, tileSize: 48 },
+      tiles: [
+        ["wall","wall","wall","wall","wall","wall","wall","wall","wall"],
+        ["wall","floor","floor","floor","floor","floor","floor","floor","wall"],
+        ["wall","floor","floor","floor","floor","floor","floor","floor","wall"],
+        ["wall","wall","floor","floor","floor","floor","floor","floor","wall"],
+        ["wall","floor","floor","floor","floor","floor","floor","exit","wall"],
+        ["wall","wall","wall","wall","wall","wall","wall","wall","wall"]
+      ],
+      entities: [],
+      mechanics: ["laser-grid"],
+      objectives: { steal: [], exit: { x: 7, y: 4 } },
+      assets: {}
+    };
+    await io.writeJson("/mem/generated/levels/museum-test-plan.json", existing);
+
+    const llm = makeMockLlm([validDraft()]);
+    const result = await buildLevelFromPlan({ planPath: planPath(), theme: "museum", difficulty: 2, seed: 42 }, await makeDeps(llm, io));
+
+    expect(result.report.status).toBe("PASS");
+    expect(result.level?.meta.id).toBe("museum-test-plan-2");
+    expect(await io.exists("/mem/generated/levels/museum-test-plan-2.json")).toBe(true);
+    // Original file untouched.
+    const original = await io.readJson<any>("/mem/generated/levels/museum-test-plan.json");
+    expect(original.tiles[3][1]).toBe("wall");
+    expect(result.report.attempts[0].preRepairFixes?.some((f) => f.includes("Renamed level id"))).toBe(true);
+  });
+
   test("solution length outside difficulty range is rejected", async () => {
     // Trivially short level for difficulty 3 (range 16-55) => should be rejected.
     const trivial: LevelDraft = {

@@ -1,0 +1,149 @@
+{
+  "planId": "museum-heist-level-01",
+  "levelId": "museum-heist-level-01",
+  "status": "PASS",
+  "theme": "museum",
+  "difficulty": 2,
+  "seed": 59,
+  "attempts": [
+    {
+      "attempt": 1,
+      "staticIssues": [],
+      "preRepairFixes": [
+        "Length fix: moved exit tile to (2,1) (7 -> 11 actions)",
+        "Length fix: moved loot 'artifact' to (5,4) (11 -> 13 actions)"
+      ],
+      "ascii": "   0123456\n 0 #######\n 1 #PE..~#\n 2 #S#G.~#\n 3 #X...~#\n 4 ####.L#\n 5 #######\nLegend:\n# wall  . floor  ~ water  D vaultDoor  E exit\nP player  G guard  X laser  C camera  L loot  K key  S switch  * overlap",
+      "validator": {
+        "solvable": true,
+        "reason": "Solvable in 13 action(s).",
+        "pathLength": 13,
+        "visitedStates": 41,
+        "expandedStates": 38
+      },
+      "solutionPath": [
+        {
+          "action": {
+            "type": "move",
+            "direction": "right"
+          },
+          "note": "Player moved right to (2,1)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "right"
+          },
+          "note": "Player moved right to (3,1)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "right"
+          },
+          "note": "Player moved right to (4,1)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "down"
+          },
+          "note": "Player moved down to (4,2)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "down"
+          },
+          "note": "Player moved down to (4,3)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "down"
+          },
+          "note": "Player moved down to (4,4)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "right"
+          },
+          "note": "Collected loot 'artifact'."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "left"
+          },
+          "note": "Player moved left to (4,4)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "up"
+          },
+          "note": "Player moved up to (4,3)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "up"
+          },
+          "note": "Player moved up to (4,2)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "up"
+          },
+          "note": "Player moved up to (4,1)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "left"
+          },
+          "note": "Player moved left to (3,1)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "left"
+          },
+          "note": "Heist complete: loot secured and exit reached."
+        }
+      ],
+      "solutionRange": {
+        "min": 12,
+        "max": 40,
+        "ok": true
+      },
+      "dedupe": {
+        "hash": "f3cea282",
+        "duplicate": false
+      }
+    }
+  ],
+  "missingAssets": [
+    "guard",
+    "laser",
+    "laserOff",
+    "loot",
+    "museum-drain-switch",
+    "museum-guard",
+    "museum-laser",
+    "player",
+    "switch",
+    "switchOff",
+    "tile.exit",
+    "tile.floor",
+    "tile.wall",
+    "tile.water"
+  ],
+  "final": {
+    "levelPath": "/home/kira/vibranium-heist/generated/levels/museum-heist-level-01.json",
+    "mechanicsPaths": []
+  },
+  "errors": []
+}

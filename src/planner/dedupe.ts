@@ -16,3 +16,20 @@ export async function collectExistingPlanHashes(plansDir: string): Promise<Set<s
   }
   return hashes;
 }
+
+/**
+ * Deterministic unique plan id: if `<plansDir>/<id>.json` already exists,
+ * append/increment a numeric suffix (museum-heist-42 -> museum-heist-2, -3, ...).
+ * The planner LLM tends to mint `museum-heist-<seed>` every run, so without
+ * this each new plan silently overwrites the previous one.
+ */
+export async function makeUniquePlanId(id: string, plansDir: string): Promise<string> {
+  const dir = plansDir.replace(/\/$/, "");
+  const base = id.replace(/-\d+$/, "");
+  let candidate = id;
+  let n = 2;
+  while (await Bun.file(`${dir}/${candidate}.json`).exists()) {
+    candidate = `${base}-${n++}`;
+  }
+  return candidate;
+}

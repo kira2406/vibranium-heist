@@ -429,7 +429,33 @@ export async function buildLevelFromPlan(input: BuilderInput, deps: BuildLevelDe
         continue;
       }
 
-      // Success: write outputs.
+      // Success: write outputs. Unique level id first: drafts often reuse the
+      // plan id, which would overwrite an earlier level with the same name.
+      // (Revise rounds intentionally overwrite their own level, so skip then.)
+      if (!input.initialLevel) {
+        try {
+          const existingFiles = await deps.io.listJson(deps.generatedLevelsDir);
+          const existingIds = new Set<string>();
+          for (const f of existingFiles) {
+            try {
+              const other = await deps.io.readJson<{ meta?: { id?: string } }>(f);
+              if (other?.meta?.id) existingIds.add(other.meta.id);
+            } catch {}
+          }
+          if (existingIds.has(normalized.meta.id)) {
+            const base = normalized.meta.id.replace(/-\d+$/, "");
+            let n = 2;
+            let candidate = `${base}-${n}`;
+            while (existingIds.has(candidate)) candidate = `${base}-${++n}`;
+            const oldId = normalized.meta.id;
+            normalized.meta.id = candidate;
+            attemptReport.preRepairFixes = [
+              ...(attemptReport.preRepairFixes ?? []),
+              `Renamed level id '${oldId}' to '${candidate}' (id already taken by an earlier generated level)`
+            ];
+          }
+        } catch {}
+      }
       await deps.io.ensureDir(deps.generatedLevelsDir);
       await deps.io.ensureDir(deps.generatedMechanicsDir);
       await deps.io.ensureDir(deps.reportsDir);

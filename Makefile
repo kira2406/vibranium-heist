@@ -2,8 +2,8 @@
 # Usage: make <target> [THEME=museum DIFFICULTY=3 SEED=42 PLAN_ID=museum-heist-1 ASSETS_FLAGS="--review"]
 
 THEME       ?= museum
-DIFFICULTY  ?= 3
-SEED        ?= 42
+DIFFICULTY  ?= 2
+SEED        ?= 59
 PLAN_ID     ?= museum-heist-1
 PLAN        ?= generated/plans/$(PLAN_ID).json
 REPORT      ?= generated/reports/$(PLAN_ID).json

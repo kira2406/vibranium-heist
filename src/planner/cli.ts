@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 import { planLevelWithDeps } from "../agents/planner.js";
 import { OpenAiLlmClient } from "../agents/llm.js";
-import { collectExistingPlanHashes } from "./dedupe.js";
+import { collectExistingPlanHashes, makeUniquePlanId } from "./dedupe.js";
 import type { PlannerInput } from "./types.js";
 import type { MechanicDefinition } from "../core/types.js";
 
@@ -103,6 +103,7 @@ async function main(): Promise<void> {
     maxAttempts: 3
   });
 
+  result.plan.id = await makeUniquePlanId(result.plan.id, outDir);
   const outPath = `${outDir.replace(/\/$/, "")}/${result.plan.id}.json`;
   await Bun.write(outPath, JSON.stringify(result.plan, null, 2) + "\n");
 
