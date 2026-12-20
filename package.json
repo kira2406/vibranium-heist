@@ -13,7 +13,11 @@
     "build-level": "bun run src/builder/cli.ts",
     "generate": "bun run src/generate/cli.ts",
     "test": "bun test",
-    "assets": "bun run src/assets/cli.ts"
+    "assets": "bun run src/assets/cli.ts",
+    "evaluate": "bun run src/evaluator/cli.ts",
+    "improve": "bun run src/evaluator/improve-cli.ts",
+    "batch": "bun run src/evaluator/batch-cli.ts",
+    "review-agreement": "bun run src/evaluator/agreement-cli.ts"
   },
   "dependencies": {
     "ajv": "^8.17.1",

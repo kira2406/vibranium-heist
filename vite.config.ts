@@ -51,8 +51,42 @@ function assetStatusPlugin() {
   };
 }
 
+function evaluatorVerdictPlugin() {
+  return {
+    name: "evaluator-verdict-dev-endpoint",
+    configureServer(server: { middlewares: { use: (path: string, handler: (req: IncomingMessage, res: ServerResponse) => void) => void } }) {
+      server.middlewares.use("/__evaluator__/verdict", (req, res) => {
+        const reply = (code: number, obj: unknown) => {
+          res.statusCode = code;
+          res.setHeader("content-type", "application/json");
+          res.end(JSON.stringify(obj));
+        };
+        if (req.method !== "POST") { reply(405, { ok: false, error: "POST only" }); return; }
+        let body = "";
+        req.on("data", (chunk: Buffer) => (body += chunk.toString()));
+        req.on("end", () => {
+          try {
+            const { id, verdict, note } = JSON.parse(body) as { id?: string; verdict?: string; note?: string };
+            if (!id || !/^[a-z0-9][a-z0-9-]*$/.test(id) || (verdict !== "approved" && verdict !== "rejected")) {
+              reply(400, { ok: false, error: "Expected { id, verdict: 'approved' | 'rejected', note? }" });
+              return;
+            }
+            const evalPath = resolve(process.cwd(), `generated/evaluations/${id}.json`);
+            const evaluation = JSON.parse(readFileSync(evalPath, "utf8")) as Record<string, unknown>;
+            evaluation.humanVerdict = { verdict, ...(note ? { note } : {}), at: new Date().toISOString() };
+            writeFileSync(evalPath, JSON.stringify(evaluation, null, 2) + "\n");
+            reply(200, { ok: true, id, verdict });
+          } catch (err) {
+            reply(500, { ok: false, error: err instanceof Error ? err.message : String(err) });
+          }
+        });
+      });
+    }
+  };
+}
+
 export default defineConfig({
-  plugins: [assetStatusPlugin()],
+  plugins: [assetStatusPlugin(), evaluatorVerdictPlugin()],
   server: {
     port: 5173
   },
@@ -61,7 +95,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(process.cwd(), "index.html"),
-        debug: resolve(process.cwd(), "debug.html")
+        debug: resolve(process.cwd(), "debug.html"),
+        review: resolve(process.cwd(), "review.html")
       }
     }
   }

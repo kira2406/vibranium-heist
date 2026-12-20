@@ -1,0 +1,74 @@
+{
+  "id": "bank-heist-level-01",
+  "title": "Bank Heist: Laser and Patrol",
+  "story": "The bank's vault is heavily guarded with lasers and patrolling guards. You need to navigate through the laser grid and avoid being caught to reach the loot.",
+  "chosenMechanics": [
+    "laser-grid",
+    "patrolling-guard",
+    "flooded-room"
+  ],
+  "newMechanics": [],
+  "layoutIdea": "Laser and guard combo with a flooded room as an obstacle.",
+  "layoutBrief": {
+    "rooms": [
+      {
+        "name": "Entrance Lobby",
+        "purpose": "Starting point",
+        "contents": [
+          "guard",
+          "laser-grid"
+        ]
+      },
+      {
+        "name": "Vault Room",
+        "purpose": "Final loot room",
+        "contents": [
+          "loot",
+          "flooded-room"
+        ]
+      },
+      {
+        "name": "Connection Corridor",
+        "purpose": "Main passage",
+        "contents": [
+          "water",
+          "patrolling-guard"
+        ]
+      },
+      {
+        "name": "Security Control Room",
+        "purpose": "Laser control",
+        "contents": [
+          "switch"
+        ]
+      }
+    ],
+    "lootPlacements": [
+      "vault",
+      "security control room"
+    ],
+    "exitPlacement": "entrance lobby",
+    "switchPlacements": [
+      "security control room"
+    ],
+    "guardPlacements": [
+      "connection corridor"
+    ],
+    "laserPlacements": [
+      "entrance lobby"
+    ],
+    "intendedSolutionRoute": [
+      "Enter the entrance lobby, observe the guard's patrol pattern, wait for the guard to move away, cross to the security control room, toggle the switch to deactivate the laser, then proceed through the laser-free route into the vault room avoiding the flooded part."
+    ]
+  },
+  "difficultyNotes": {
+    "targetDifficulty": 4,
+    "summary": "A moderate challenge with multiple mechanics interacting.",
+    "factors": [
+      "Multiple interacting mechanics",
+      "Tight timing required for guard movement and laser timing",
+      "Water obstacles increase complexity"
+    ]
+  },
+  "assetRequests": []
+}

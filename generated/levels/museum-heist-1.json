@@ -27,17 +27,17 @@
       "floor",
       "floor",
       "floor",
-      "floor",
-      "water",
+      "wall",
+      "wall",
       "wall"
     ],
     [
       "wall",
       "floor",
+      "floor",
       "wall",
       "wall",
-      "wall",
-      "wall",
+      "floor",
       "floor",
       "water",
       "wall"
@@ -94,6 +94,7 @@
       "x": 1,
       "y": 1,
       "props": {
+        "visionRange": 1,
         "active": true
       }
     },
@@ -111,6 +112,10 @@
           },
           {
             "x": 2,
+            "y": 2
+          },
+          {
+            "x": 2,
             "y": 3
           }
         ],
@@ -121,9 +126,10 @@
     {
       "id": "laser1",
       "type": "laser",
-      "x": 1,
-      "y": 4,
+      "x": 5,
+      "y": 3,
       "props": {
+        "visionRange": 1,
         "active": true,
         "controls": [
           "switch1"
@@ -137,6 +143,7 @@
       "x": 5,
       "y": 1,
       "props": {
+        "visionRange": 1,
         "active": true
       }
     },
@@ -146,16 +153,16 @@
       "x": 3,
       "y": 1,
       "props": {
+        "visionRange": 1,
         "active": true,
+        "controls": [
+          "laser1"
+        ],
         "controlsMechanic": "laser-grid",
         "region": [
           {
-            "x": 1,
-            "y": 4
-          },
-          {
-            "x": 2,
-            "y": 4
+            "x": 5,
+            "y": 3
           }
         ]
       }
@@ -166,7 +173,11 @@
       "x": 4,
       "y": 1,
       "props": {
+        "visionRange": 1,
         "active": true,
+        "controls": [
+          "switch2"
+        ],
         "controlsMechanic": "flooded-room",
         "region": [
           {
@@ -198,14 +209,18 @@
   "assets": {
     "guard": "#d64545",
     "laser": "#ff4fd8",
-    "laserOff": "#7a4f73",
+    "laser-off": "#7a4f73",
     "loot": "#f2c14e",
     "player": "#2f7df6",
     "switch": "#7ed957",
-    "switchOff": "#5aa443",
+    "switch-off": "#5aa443",
     "tile.exit": "#55cc66",
     "tile.floor": "#c8c0b0",
     "tile.wall": "#5a5a66",
-    "tile.water": "#3a8fd6"
+    "tile.water": "#3a8fd6",
+    "laseroff": "#7a4f73",
+    "switchoff": "#5aa443",
+    "laserOff": "#7a4f73",
+    "switchOff": "#5aa443"
   }
 }

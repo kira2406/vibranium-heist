@@ -7,6 +7,19 @@ import type { MechanicDefinition } from "../core/types.js";
 import { buildLevelFromPlan } from "../agents/builder.js";
 import { BunBuilderIo } from "../builder/bun-io.js";
 import { writeReport } from "../builder/report.js";
+import { evaluateLevel } from "../agents/evaluator.js";
+import { BunAssetIo } from "../assets/bun-io.js";
+import { generateAssets } from "../agents/assets.js";
+import { OpenAiImageClient } from "../assets/image-client.js";
+import { requestsFromReport } from "../assets/collect.js";
+import {
+  CostLimitExceeded,
+  makeBudget,
+  makeBuilderDeps,
+  makeEvaluatorDeps,
+  wrapImageClientWithBudget,
+  wrapLlmWithBudget
+} from "../evaluator/common.js";
 
 function getArg(name: string): string | undefined {
   const args = Bun.argv.slice(2);
@@ -19,7 +32,8 @@ function getArg(name: string): string | undefined {
 
 function usage(): void {
   console.log(`Usage:
-  bun run generate -- --theme <theme> --difficulty <1-5> --seed <number> [--out-dir generated]`);
+  bun run generate -- --theme <theme> --difficulty <1-5> --seed <number> [--out-dir generated]
+  bun run generate -- --theme <theme> --difficulty <1-5> --seed <number> --full [--review] [--max-calls N] [--max-cost-usd X]`);
 }
 
 async function loadJson<T>(path: string): Promise<T> {
@@ -79,7 +93,20 @@ async function main(): Promise<void> {
   };
 
   const existingHashes = await collectExistingPlanHashes(plansDir);
-  const llm = new OpenAiLlmClient();
+  const full = Bun.argv.includes("--full");
+  const reviewAssets = Bun.argv.includes("--review");
+  const maxCallsArg = getArg("max-calls");
+  const maxCostArg = getArg("max-cost-usd");
+  const evalConfigForCosts = await loadJson<{ callCostsUsd?: { chat?: number; image?: number } }>(
+    `${repoRoot}config/evaluator.json`
+  ).catch(() => ({} as { callCostsUsd?: { chat?: number; image?: number } }));
+  const budget = makeBudget(
+    maxCallsArg ? Number(maxCallsArg) : null,
+    maxCostArg ? Number(maxCostArg) : null,
+    evalConfigForCosts.callCostsUsd?.chat ?? 0.002,
+    evalConfigForCosts.callCostsUsd?.image ?? 0.04
+  );
+  const llm = wrapLlmWithBudget(new OpenAiLlmClient(), budget);
   const planResult = await planLevelWithDeps(input, {
     llm,
     systemPrompt,
@@ -126,7 +153,83 @@ async function main(): Promise<void> {
     console.log(`PASS`);
     console.log(`Level: ${buildResult.report.final.levelPath}`);
     console.log(`Report: ${reportPath}`);
-    process.exit(0);
+    if (!full) process.exit(0);
+
+    // --full: assets -> evaluator -> revise loop
+    const levelId = planResult.plan.id;
+    let evaluationPath: string | undefined;
+    try {
+      const assetIo = new BunAssetIo();
+      const assetRequests = requestsFromReport(buildResult.report as never, planResult.plan);
+      if (assetRequests.length > 0) {
+        const style = await assetIo.readJson(`${repoRoot}assets/style.json`);
+        const manifest = await assetIo
+          .readJson(`${repoRoot}assets/manifest.json`)
+          .catch(() => ({ assets: [] }) as never);
+        const imageClient = wrapImageClientWithBudget(new OpenAiImageClient(), budget);
+        const assetsResult = await generateAssets(assetRequests, {
+          io: assetIo,
+          imageClient,
+          style: style as never,
+          manifest: manifest as never,
+          manifestPath: `${repoRoot}assets/manifest.json`,
+          generatedDir: `${repoRoot}assets/generated`,
+          cacheDir: `${repoRoot}assets/cache`,
+          reportsDir: `${outRoot}/reports`,
+          runId: new Date().toISOString().replace(/[:.]/g, "-").replace(/Z$/, ""),
+          theme,
+          review: reviewAssets,
+          maxAttempts: 3
+        });
+        console.log(`Assets: ${assetsResult.report.status} (${assetsResult.reportPath ?? "no report"})`);
+      }
+
+      const evalDeps = await makeEvaluatorDeps(io, llm, { repoRoot, generatedRoot: outRoot });
+      const evaluated = await evaluateLevel({ levelPath: `${outRoot}/levels/${levelId}.json` }, evalDeps);
+      let evaluation = evaluated.evaluation;
+      evaluationPath = evaluated.evaluationPath;
+      console.log(`Evaluation: ${evaluation.decision} score=${evaluation.scores.overall} (${evaluationPath})`);
+
+      if (evaluation.decision === "REVISE") {
+        const builderDeps = await makeBuilderDeps(io, llm, { repoRoot, generatedRoot: outRoot });
+        for (let round = 1; round <= evalDeps.config.maxRevisions; round++) {
+          if (evaluation.decision !== "REVISE") break;
+          const currentLevel = await io.readJson(`${outRoot}/levels/${levelId}.json`);
+          const revised = await buildLevelFromPlan(
+            {
+              planPath: `${outRoot}/plans/${levelId}.json`,
+              theme,
+              difficulty,
+              seed,
+              maxAttempts: 5,
+              feedback: evaluation.feedback,
+              initialLevel: currentLevel as never
+            },
+            builderDeps
+          );
+          if (revised.report.status !== "PASS") break;
+          const reevaluated = await evaluateLevel(
+            { levelPath: `${outRoot}/levels/${levelId}.json`, revisionRound: round, priorEvaluation: evaluation },
+            evalDeps
+          );
+          evaluation = reevaluated.evaluation;
+          evaluationPath = reevaluated.evaluationPath;
+          console.log(`Revise round ${round}: ${evaluation.decision} score=${evaluation.scores.overall}`);
+        }
+      }
+
+      console.log(`${evaluation.decision}`);
+      console.log(`Evaluation: ${evaluationPath}`);
+      console.log(`Leaderboard: ${outRoot}/leaderboard.json (calls=${budget.calls} costUsdEstimate=$${budget.costUsd.toFixed(3)})`);
+      process.exit(evaluation.decision === "KEEP" ? 0 : 1);
+    } catch (err) {
+      if (err instanceof CostLimitExceeded) {
+        console.error(`Stopped cleanly: ${err.message}`);
+        if (evaluationPath) console.error(`Evaluation: ${evaluationPath}`);
+        process.exit(1);
+      }
+      throw err;
+    }
   }
 
   console.error(`FAIL`);

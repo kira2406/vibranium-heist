@@ -10,6 +10,7 @@ import { registerSprite } from "./render/sprites.js";
 interface LevelEntry {
   stem: string;
   generated: boolean;
+  origin: "sample" | "generated" | "kept";
   level: LevelDefinition;
 }
 
@@ -20,22 +21,23 @@ function globJsonData(mod: unknown): unknown {
   return mod;
 }
 
-function collectLevels(modules: Record<string, unknown>, generated: boolean): LevelEntry[] {
+function collectLevels(modules: Record<string, unknown>, origin: LevelEntry["origin"]): LevelEntry[] {
   const entries: LevelEntry[] = [];
   for (const [path, mod] of Object.entries(modules)) {
     const stem = path.split("/").pop()?.replace(/\.json$/, "") ?? path;
     if (stem.endsWith(".schema")) continue;
     const level = globJsonData(mod) as LevelDefinition;
     if (!level?.meta?.id || !Array.isArray(level.tiles)) continue;
-    entries.push({ stem, generated, level });
+    entries.push({ stem, generated: origin === "generated", origin, level });
   }
   entries.sort((a, b) => a.stem.localeCompare(b.stem));
   return entries;
 }
 
 const levelEntries: LevelEntry[] = [
-  ...collectLevels(import.meta.glob("../levels/*.json", { eager: true }), false),
-  ...collectLevels(import.meta.glob("../generated/levels/*.json", { eager: true }), true)
+  ...collectLevels(import.meta.glob("../levels/*.json", { eager: true }), "sample"),
+  ...collectLevels(import.meta.glob("../generated/levels/*.json", { eager: true }), "generated"),
+  ...collectLevels(import.meta.glob("../levels/kept/*.json", { eager: true }), "kept")
 ];
 if (levelEntries.length === 0) throw new Error("No level JSON files found (levels/ or generated/levels/).");
 
@@ -95,7 +97,7 @@ for (const entry of levelEntries) {
   option.textContent =
     entry.stem === "latest"
       ? `latest generated (${entry.level.meta.id})`
-      : `${entry.level.meta.id} (${entry.generated ? "generated" : "sample"})`;
+      : `${entry.level.meta.id} (${entry.origin})`;
   if (entry.stem === selectedEntry.stem) option.selected = true;
   levelPicker.appendChild(option);
 }

@@ -185,9 +185,11 @@ export async function buildLevelFromPlan(input: BuilderInput, deps: BuildLevelDe
 
   const existingHashes = await collectExistingLevelHashes(deps.generatedLevelsDir, deps.io);
 
-  const state: { previousErrors: string[]; lastTilesHash?: string } = { previousErrors: [] };
-  let currentLevelJson: unknown = undefined;
-  let currentAscii: string | undefined = undefined;
+  const state: { previousErrors: string[]; lastTilesHash?: string } = {
+    previousErrors: [...(input.feedback ?? [])]
+  };
+  let currentLevelJson: unknown = input.initialLevel ?? undefined;
+  let currentAscii: string | undefined = input.initialLevel ? renderLevelAscii(input.initialLevel) : undefined;
   let lastSolutionPath: string[] | undefined;
   let lastSolutionLength: number | undefined;
 

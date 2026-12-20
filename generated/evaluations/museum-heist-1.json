@@ -1,0 +1,285 @@
+{
+  "id": "museum-heist-1",
+  "levelId": "museum-heist-1",
+  "planId": "museum-heist-1",
+  "scores": {
+    "metrics": 67,
+    "judge": 66,
+    "overall": 67,
+    "judgeFields": {
+      "readability": 4.5,
+      "puzzleClarity": 3,
+      "interestingChoices": 2,
+      "themeFit": 4,
+      "fairness": 3,
+      "issues": [
+        "The flooded room mechanic is dead and does not contribute to gameplay, resulting in a lack of engaging choices.",
+        "The path is linear with no meaningful diversions or alternate routes, limiting player exploration.",
+        "The level has only one clear solution and no alternatives, making it less interesting.",
+        "Single obvious route to complete the level without branches or alternative solutions.",
+        "The flooded room mechanic is present but does not contribute to the gameplay meaningfully, as it is bypassed after toggling the laser switch.",
+        "The laser X is predictable and easily avoidable once the switch is toggled."
+      ],
+      "suggestedFixes": [
+        "Introduce additional paths around the flooded section to allow for alternate routes.",
+        "Implement additional hazards or mechanics in the flooded area to make it relevant to gameplay.",
+        "Add a second guard or a secondary puzzle element that requires players to decide between strategies, enhancing interesting choices.",
+        "Add a second path to the artifact that involves a more complex navigation challenge to increase interesting choices.",
+        "Make the flooded room a more integral part of the challenge by requiring specific navigation through it rather than bypassing.",
+        "Introduce additional guards or hazards that must be navigated to create engaging dilemmas for the player."
+      ],
+      "average": 3.3
+    },
+    "breakdown": {
+      "metricsScore": 67,
+      "judgeScore": 66,
+      "overallScore": 67,
+      "similarityPenalty": 0,
+      "adjustments": [
+        "-10: dead mechanic(s): flooded-room",
+        "-5: difficulty mismatch 1 (estimated 2 vs requested 3)",
+        "-5: only one shortest solution (single obvious route)",
+        "-5: no real choices (forks) along the shortest route",
+        "-8: zero slack on the tightest route (any wait is fatal)"
+      ]
+    }
+  },
+  "metrics": {
+    "solutionLength": 16,
+    "distinctSolutions": 1,
+    "pathForks": 0,
+    "mechanicsUsed": [
+      "laser-grid",
+      "patrolling-guard"
+    ],
+    "deadMechanics": [
+      "flooded-room"
+    ],
+    "dangerExposure": {
+      "inGuardVisionTicks": 0,
+      "nearLaserTicks": 0,
+      "total": 0
+    },
+    "slack": 0,
+    "deadEnds": {
+      "count": 0,
+      "pct": 0
+    },
+    "unreachableFloor": {
+      "count": 0,
+      "pct": 0
+    },
+    "botWinRates": {
+      "random": 0,
+      "greedy": 0,
+      "solver": 1
+    },
+    "botResults": {
+      "random": {
+        "episodes": 200,
+        "wins": 0,
+        "winRate": 0
+      },
+      "greedy": {
+        "episodes": 200,
+        "wins": 0,
+        "winRate": 0
+      },
+      "solver": {
+        "episodes": 200,
+        "wins": 200,
+        "winRate": 1
+      }
+    },
+    "difficultyEstimate": 2,
+    "difficultyComponents": {
+      "length": 1.4,
+      "danger": 1,
+      "slack": 5,
+      "bots": 4.8
+    },
+    "requestedDifficulty": 3,
+    "difficultyMismatch": 1,
+    "variety": {
+      "bestSimilarity": null,
+      "nearestKeptId": null,
+      "identicalMechanicComboKeptIds": [],
+      "mechanicUsageAcrossKept": {
+        "flooded-room": 0,
+        "laser-grid": 0,
+        "patrolling-guard": 0
+      },
+      "overusedMechanics": [],
+      "neverUsedMechanics": [
+        "flooded-room",
+        "laser-grid",
+        "patrolling-guard"
+      ],
+      "similarityPenalty": 0
+    }
+  },
+  "hardGates": [
+    {
+      "name": "validator",
+      "pass": true,
+      "detail": "Solvable in 16 action(s)."
+    },
+    {
+      "name": "uses-plan-mechanic",
+      "pass": true,
+      "detail": "uses flooded-room, laser-grid, patrolling-guard"
+    },
+    {
+      "name": "no-rejected-assets",
+      "pass": true,
+      "detail": "no required asset is rejected"
+    },
+    {
+      "name": "not-duplicate-of-kept",
+      "pass": true,
+      "detail": "layout hash 966b65f5 not in kept set"
+    }
+  ],
+  "judge": {
+    "runs": [
+      {
+        "readability": 5,
+        "puzzleClarity": 3,
+        "interestingChoices": 2,
+        "themeFit": 4,
+        "fairness": 3,
+        "issues": [
+          "The flooded room mechanic is dead and does not contribute to gameplay, resulting in a lack of engaging choices.",
+          "The path is linear with no meaningful diversions or alternate routes, limiting player exploration.",
+          "The level has only one clear solution and no alternatives, making it less interesting."
+        ],
+        "suggestedFixes": [
+          "Introduce additional paths around the flooded section to allow for alternate routes.",
+          "Implement additional hazards or mechanics in the flooded area to make it relevant to gameplay.",
+          "Add a second guard or a secondary puzzle element that requires players to decide between strategies, enhancing interesting choices."
+        ]
+      },
+      {
+        "readability": 4,
+        "puzzleClarity": 3,
+        "interestingChoices": 2,
+        "themeFit": 4,
+        "fairness": 3,
+        "issues": [
+          "Single obvious route to complete the level without branches or alternative solutions.",
+          "The flooded room mechanic is present but does not contribute to the gameplay meaningfully, as it is bypassed after toggling the laser switch.",
+          "The laser X is predictable and easily avoidable once the switch is toggled."
+        ],
+        "suggestedFixes": [
+          "Add a second path to the artifact that involves a more complex navigation challenge to increase interesting choices.",
+          "Make the flooded room a more integral part of the challenge by requiring specific navigation through it rather than bypassing.",
+          "Introduce additional guards or hazards that must be navigated to create engaging dilemmas for the player."
+        ]
+      }
+    ],
+    "averaged": {
+      "readability": 4.5,
+      "puzzleClarity": 3,
+      "interestingChoices": 2,
+      "themeFit": 4,
+      "fairness": 3,
+      "issues": [
+        "The flooded room mechanic is dead and does not contribute to gameplay, resulting in a lack of engaging choices.",
+        "The path is linear with no meaningful diversions or alternate routes, limiting player exploration.",
+        "The level has only one clear solution and no alternatives, making it less interesting.",
+        "Single obvious route to complete the level without branches or alternative solutions.",
+        "The flooded room mechanic is present but does not contribute to the gameplay meaningfully, as it is bypassed after toggling the laser switch.",
+        "The laser X is predictable and easily avoidable once the switch is toggled."
+      ],
+      "suggestedFixes": [
+        "Introduce additional paths around the flooded section to allow for alternate routes.",
+        "Implement additional hazards or mechanics in the flooded area to make it relevant to gameplay.",
+        "Add a second guard or a secondary puzzle element that requires players to decide between strategies, enhancing interesting choices.",
+        "Add a second path to the artifact that involves a more complex navigation challenge to increase interesting choices.",
+        "Make the flooded room a more integral part of the challenge by requiring specific navigation through it rather than bypassing.",
+        "Introduce additional guards or hazards that must be navigated to create engaging dilemmas for the player."
+      ],
+      "average": 3.3
+    },
+    "unstable": false
+  },
+  "decision": "DISCARD",
+  "feedback": [
+    "Dead mechanic(s) flooded-room: remove them from the level or redesign so the shortest solution must use them (switch-gate a required passage with each one).",
+    "Zero slack on the tightest route: widen the timing window (shorter guard patrol overlap or an extra safe tile) so a wait is survivable at least once.",
+    "Judge issue: The flooded room mechanic is dead and does not contribute to gameplay, resulting in a lack of engaging choices.",
+    "Judge issue: The path is linear with no meaningful diversions or alternate routes, limiting player exploration.",
+    "Judge issue: The level has only one clear solution and no alternatives, making it less interesting.",
+    "Judge issue: Single obvious route to complete the level without branches or alternative solutions.",
+    "Judge issue: The flooded room mechanic is present but does not contribute to the gameplay meaningfully, as it is bypassed after toggling the laser switch.",
+    "Judge issue: The laser X is predictable and easily avoidable once the switch is toggled.",
+    "Judge fix: Introduce additional paths around the flooded section to allow for alternate routes.",
+    "Judge fix: Implement additional hazards or mechanics in the flooded area to make it relevant to gameplay.",
+    "Judge fix: Add a second guard or a secondary puzzle element that requires players to decide between strategies, enhancing interesting choices.",
+    "Judge fix: Add a second path to the artifact that involves a more complex navigation challenge to increase interesting choices.",
+    "Judge fix: Make the flooded room a more integral part of the challenge by requiring specific navigation through it rather than bypassing.",
+    "Judge fix: Introduce additional guards or hazards that must be navigated to create engaging dilemmas for the player.",
+    "Metric: -10: dead mechanic(s): flooded-room",
+    "Metric: -5: difficulty mismatch 1 (estimated 2 vs requested 3)",
+    "Metric: -5: only one shortest solution (single obvious route)",
+    "Metric: -5: no real choices (forks) along the shortest route",
+    "Metric: -8: zero slack on the tightest route (any wait is fatal)",
+    "Exceeded max revision rounds (2) without reaching the keep threshold — discarding."
+  ],
+  "revisionHistory": [
+    {
+      "round": 1,
+      "decision": "REVISE",
+      "overallScore": 69,
+      "feedback": [
+        "Dead mechanic(s) flooded-room: remove them from the level or redesign so the shortest solution must use them (switch-gate a required passage with each one).",
+        "Judge issue: Single obvious route through the level leading to a lack of meaningful choices.",
+        "Judge issue: Flooded room mechanic is present but not used effectively or interactively, making it irrelevant.",
+        "Judge issue: Interaction with guard is trivial as the level is designed to avoid them effortlessly.",
+        "Judge issue: Single obvious route to success",
+        "Judge issue: Dead mechanics (flooded-room not integrated in level design)",
+        "Judge issue: Cheap deaths due to lasers being unavoidable",
+        "Judge fix: Add multiple potential routes to the artifact to enhance decision making.",
+        "Judge fix: Rework the flooded room to include hazards that require the player to plan their route actively.",
+        "Judge fix: Incorporate a different obstacle or challenge where the guard could pursue the player rather than being easily avoided.",
+        "Judge fix: Add additional routes to the artifact that don't require the use of the drained area",
+        "Judge fix: Integrate the flooded-room mechanic more effectively to create multiple routes to the goal",
+        "Judge fix: Make laser entries predictable or add visual cues to indicate danger zones before players can be hit",
+        "Metric: -10: dead mechanic(s): flooded-room",
+        "Metric: -5: difficulty mismatch 1 (estimated 2 vs requested 3)",
+        "Metric: -5: only one shortest solution (single obvious route)",
+        "Metric: -5: no real choices (forks) along the shortest route"
+      ],
+      "levelHash": "114712f2",
+      "at": "2026-12-20T03:20:29.913Z"
+    },
+    {
+      "round": 2,
+      "decision": "REVISE",
+      "overallScore": 63,
+      "feedback": [
+        "Dead mechanic(s) flooded-room: remove them from the level or redesign so the shortest solution must use them (switch-gate a required passage with each one).",
+        "Judge issue: Single obvious route to complete the level",
+        "Judge issue: Dead mechanic: flooded-room is not utilized meaningfully",
+        "Judge issue: Player is exposed to lasers without clear warning",
+        "Judge issue: Guard's vision not clearly indicated, leading to cheap deaths",
+        "Judge issue: Single obvious route leads to lack of interesting choices.",
+        "Judge issue: Flooded-room mechanic is dead, not utilized effectively.",
+        "Judge issue: Potential for cheap deaths by lasers that players can't predict and have no warning.",
+        "Judge fix: Add additional paths or routes to the artifact to increase player choice",
+        "Judge fix: Introduce a visual cue for lasers, such as an initial brief flash or markings indicating their locations",
+        "Judge fix: Either remove the flooded-room mechanic or integrate it into the main route effectively, improving gameplay variety",
+        "Judge fix: Provide clearer guard vision indicators to allow players to avoid detection more strategically",
+        "Judge fix: Add more paths or choices in the laser maze to enhance player decision-making.",
+        "Judge fix: Integrate the flooded-room mechanic by having it be a necessary part of the main route or create a side objective that requires it.",
+        "Metric: -10: dead mechanic(s): flooded-room",
+        "Metric: -5: difficulty mismatch 1 (estimated 2 vs requested 3)",
+        "Metric: -5: only one shortest solution (single obvious route)",
+        "Metric: -5: no real choices (forks) along the shortest route"
+      ],
+      "levelHash": "966b65f5",
+      "at": "2026-12-20T03:20:50.106Z"
+    }
+  ],
+  "createdAt": "2026-12-20T03:20:50.106Z"
+}

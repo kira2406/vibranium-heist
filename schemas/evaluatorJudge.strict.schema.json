@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vibranium-heist.local/schemas/evaluatorJudge.strict.schema.json",
+  "title": "EvaluatorJudge",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["readability", "puzzleClarity", "interestingChoices", "themeFit", "fairness", "issues", "suggestedFixes"],
+  "properties": {
+    "readability": { "type": "number", "minimum": 1, "maximum": 5 },
+    "puzzleClarity": { "type": "number", "minimum": 1, "maximum": 5 },
+    "interestingChoices": { "type": "number", "minimum": 1, "maximum": 5 },
+    "themeFit": { "type": "number", "minimum": 1, "maximum": 5 },
+    "fairness": { "type": "number", "minimum": 1, "maximum": 5 },
+    "issues": { "type": "array", "items": { "type": "string" } },
+    "suggestedFixes": { "type": "array", "items": { "type": "string" } }
+  }
+}

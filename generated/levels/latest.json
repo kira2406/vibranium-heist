@@ -1,12 +1,12 @@
 {
   "meta": {
-    "id": "museum-heist-level1",
+    "id": "museum-heist-1",
     "theme": "museum",
     "difficulty": 3,
-    "seed": 8548925,
+    "seed": 416383574,
     "gridWidth": 9,
     "gridHeight": 7,
-    "tileSize": 10
+    "tileSize": 32
   },
   "tiles": [
     [
@@ -27,30 +27,41 @@
       "floor",
       "floor",
       "floor",
-      "floor",
-      "floor",
+      "wall",
+      "wall",
       "wall"
     ],
     [
       "wall",
       "floor",
-      "wall",
+      "floor",
       "wall",
       "wall",
       "floor",
-      "floor",
-      "floor",
-      "wall"
-    ],
-    [
-      "wall",
       "floor",
       "water",
+      "wall"
+    ],
+    [
+      "wall",
+      "floor",
+      "floor",
+      "floor",
+      "floor",
+      "floor",
+      "floor",
       "water",
+      "wall"
+    ],
+    [
+      "wall",
+      "floor",
+      "wall",
+      "floor",
+      "wall",
+      "wall",
+      "wall",
       "water",
-      "floor",
-      "floor",
-      "floor",
       "wall"
     ],
     [
@@ -61,27 +72,16 @@
       "floor",
       "floor",
       "floor",
-      "floor",
-      "wall"
-    ],
-    [
-      "wall",
-      "floor",
-      "floor",
-      "floor",
-      "floor",
-      "floor",
-      "floor",
-      "floor",
-      "wall"
-    ],
-    [
-      "wall",
-      "wall",
-      "wall",
-      "wall",
-      "wall",
       "exit",
+      "wall"
+    ],
+    [
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
       "wall",
       "wall",
       "wall"
@@ -89,32 +89,47 @@
   ],
   "entities": [
     {
+      "id": "player",
+      "type": "player",
+      "x": 1,
+      "y": 1,
+      "props": {
+        "visionRange": 1,
+        "active": true
+      }
+    },
+    {
       "id": "guard1",
       "type": "guard",
-      "x": 1,
+      "x": 2,
       "y": 1,
       "props": {
         "facing": "down",
         "path": [
           {
-            "x": 1,
+            "x": 2,
             "y": 1
           },
           {
-            "x": 1,
+            "x": 2,
             "y": 2
+          },
+          {
+            "x": 2,
+            "y": 3
           }
         ],
-        "visionRange": 2,
+        "visionRange": 1,
         "active": true
       }
     },
     {
       "id": "laser1",
       "type": "laser",
-      "x": 2,
-      "y": 1,
+      "x": 5,
+      "y": 3,
       "props": {
+        "visionRange": 1,
         "active": true,
         "controls": [
           "switch1"
@@ -123,11 +138,22 @@
       }
     },
     {
+      "id": "loot1",
+      "type": "loot",
+      "x": 5,
+      "y": 1,
+      "props": {
+        "visionRange": 1,
+        "active": true
+      }
+    },
+    {
       "id": "switch1",
       "type": "switch",
-      "x": 1,
-      "y": 2,
+      "x": 3,
+      "y": 1,
       "props": {
+        "visionRange": 1,
         "active": true,
         "controls": [
           "laser1"
@@ -135,40 +161,34 @@
         "controlsMechanic": "laser-grid",
         "region": [
           {
-            "x": 1,
-            "y": 2
+            "x": 5,
+            "y": 3
           }
         ]
       }
     },
     {
-      "id": "loot1",
-      "type": "loot",
-      "x": 3,
-      "y": 5,
-      "props": {
-        "active": true,
-        "color": "#f2c14e"
-      }
-    },
-    {
-      "id": "artifact",
-      "type": "loot",
-      "x": 1,
-      "y": 4,
-      "props": {
-        "active": true,
-        "color": "hsl(139 55% 55%)"
-      }
-    },
-    {
-      "id": "player",
-      "type": "player",
-      "x": 3,
+      "id": "switch2",
+      "type": "switch",
+      "x": 4,
       "y": 1,
       "props": {
+        "visionRange": 1,
         "active": true,
-        "color": "#2f7df6"
+        "controls": [
+          "switch2"
+        ],
+        "controlsMechanic": "flooded-room",
+        "region": [
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 4
+          }
+        ]
       }
     }
   ],
@@ -179,25 +199,28 @@
   ],
   "objectives": {
     "steal": [
-      "artifact"
+      "loot1"
     ],
     "exit": {
-      "x": 5,
-      "y": 6
+      "x": 7,
+      "y": 5
     }
   },
   "assets": {
-    "artifact": "hsl(139 55% 55%)",
     "guard": "#d64545",
     "laser": "#ff4fd8",
-    "laserOff": "#7a4f73",
+    "laser-off": "#7a4f73",
     "loot": "#f2c14e",
     "player": "#2f7df6",
     "switch": "#7ed957",
-    "switchOff": "#5aa443",
+    "switch-off": "#5aa443",
     "tile.exit": "#55cc66",
     "tile.floor": "#c8c0b0",
     "tile.wall": "#5a5a66",
-    "tile.water": "#3a8fd6"
+    "tile.water": "#3a8fd6",
+    "laseroff": "#7a4f73",
+    "switchoff": "#5aa443",
+    "laserOff": "#7a4f73",
+    "switchOff": "#5aa443"
   }
 }

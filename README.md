@@ -315,3 +315,19 @@ LANGSMITH_PROJECT=vibranium-heist
 ```
 
 Tracing is **fail-open**: if LangSmith is unreachable or misconfigured, generation continues and a one-time warning is printed. With no key set, tracing is a no-op. The LangSmith/OpenAI keys are read from env and never logged. Tests never touch the network (the tracer is injected/mocked there).
+
+## Evaluator Agent (score a level: KEEP / REVISE / DISCARD)
+
+Scores a validated level on hard gates, measured metrics (seeded headless bots, distinct solutions, forks, danger, slack, dead mechanics), and a twice-run LLM judge. It never edits levels itself.
+
+```bash
+bun run evaluate -- --level generated/levels/<id>.json   # gates + metrics + judge + decision
+bun run improve  -- --level <id>                          # if REVISE: builder revision loop (max 2 rounds)
+bun run batch    -- --count 20 --theme museum --difficulty 2,3,4 [--max-calls N] [--max-cost-usd X] [--assets]
+bun run generate -- --theme museum --difficulty 3 --seed 42 --full   # plan + build + assets + evaluate (+ revise loop)
+make evaluate LEVEL_ID=<id> && make improve LEVEL_ID=<id> && make agreement
+```
+
+Thresholds/weights live in `config/evaluator.json` (overall = weighted metrics+judge score, 0–100; KEEP ≥70, DISCARD <45 by default). Outputs: `generated/evaluations/<id>.json` (scores, metrics, decision, feedback, revision history, human verdict), kept levels copied to `levels/kept/`, discarded levels to `generated/discarded/` with a reason sidecar, and a running `generated/leaderboard.json`.
+
+Human review: run `bun run dev` and open `/review.html` to play kept levels and record approve/reject verdicts (stored in the evaluation file); `bun run review-agreement` prints how often human verdicts match evaluator decisions.

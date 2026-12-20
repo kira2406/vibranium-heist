@@ -1,0 +1,19 @@
+{
+  "weights": { "metrics": 0.5, "judge": 0.5 },
+  "keepThreshold": 70,
+  "discardThreshold": 45,
+  "maxRevisions": 2,
+  "difficultyMismatchBlocksKeep": 2,
+  "distinctSolutionsCap": 32,
+  "slackCap": 10,
+  "botEpisodes": 200,
+  "botMaxTicks": 300,
+  "randomBotWinRateMax": 0.05,
+  "greedyBotWinRateMax": 0.95,
+  "similarityThreshold": 0.9,
+  "similarityPenaltyMax": 15,
+  "overusedShare": 0.6,
+  "judgeRuns": 2,
+  "judgeInstabilityDelta": 1.5,
+  "callCostsUsd": { "chat": 0.002, "image": 0.04 }
+}

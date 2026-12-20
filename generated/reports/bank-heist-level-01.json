@@ -1,0 +1,93 @@
+{
+  "planId": "bank-heist-level-01",
+  "levelId": "bank-heist-level-01",
+  "status": "FAIL",
+  "theme": "bank",
+  "difficulty": 4,
+  "seed": 7,
+  "attempts": [
+    {
+      "attempt": 1,
+      "staticIssues": [],
+      "preRepairFixes": [
+        "Moved entity 'switch1' from water tile (6,5) to (7,5)"
+      ],
+      "ascii": "   012345678901\n 0 ############\n 1 #*.....L.~##\n 2 #.###~~~.~##\n 3 #.#.G......#\n 4 #.#.######.#\n 5 #.~~~~~S~~.#\n 6 #..........#\n 7 #~~~~~~~~~.#\n 8 ########E###\nLegend:\n# wall  . floor  ~ water  D vaultDoor  E exit\nP player  G guard  X laser  C camera  L loot  K key  S switch  * overlap",
+      "validator": {
+        "solvable": false,
+        "reason": "No safe solution found. The loot/exit may be unreachable, blocked by mechanics, or all paths get caught by guards/lasers (soft-lock or forced capture).",
+        "visitedStates": 164,
+        "expandedStates": 164
+      }
+    },
+    {
+      "attempt": 2,
+      "staticIssues": [],
+      "preRepairFixes": [],
+      "ascii": "   012345678901\n 0 ############\n 1 #*......L~##\n 2 #.###~~~.~##\n 3 #.#.G......#\n 4 #.#.######.#\n 5 #.~~~~~S~~.#\n 6 #..........#\n 7 #~~~~~~~~~.#\n 8 ########E###\nLegend:\n# wall  . floor  ~ water  D vaultDoor  E exit\nP player  G guard  X laser  C camera  L loot  K key  S switch  * overlap",
+      "validator": {
+        "solvable": false,
+        "reason": "No safe solution found. The loot/exit may be unreachable, blocked by mechanics, or all paths get caught by guards/lasers (soft-lock or forced capture).",
+        "visitedStates": 170,
+        "expandedStates": 170
+      }
+    },
+    {
+      "attempt": 3,
+      "staticIssues": [],
+      "preRepairFixes": [],
+      "ascii": "   012345678901\n 0 ############\n 1 #*......L~##\n 2 #.###~~~.~##\n 3 #.#.G...~..#\n 4 #.#.######.#\n 5 #.~~~~~S~~.#\n 6 #..........#\n 7 #~~~~~~~~~.#\n 8 ########E###\nLegend:\n# wall  . floor  ~ water  D vaultDoor  E exit\nP player  G guard  X laser  C camera  L loot  K key  S switch  * overlap",
+      "validator": {
+        "solvable": false,
+        "reason": "No safe solution found. The loot/exit may be unreachable, blocked by mechanics, or all paths get caught by guards/lasers (soft-lock or forced capture).",
+        "visitedStates": 115,
+        "expandedStates": 115
+      }
+    },
+    {
+      "attempt": 4,
+      "staticIssues": [],
+      "preRepairFixes": [],
+      "ascii": "   012345678901\n 0 ############\n 1 #*......L~##\n 2 #.###~~~.~##\n 3 #.#.G...~..#\n 4 #.#.######.#\n 5 #.~~~~~S~~.#\n 6 #..........#\n 7 #~~~~~~~~~.#\n 8 ########E###\nLegend:\n# wall  . floor  ~ water  D vaultDoor  E exit\nP player  G guard  X laser  C camera  L loot  K key  S switch  * overlap",
+      "validator": {
+        "solvable": false,
+        "reason": "No safe solution found. The loot/exit may be unreachable, blocked by mechanics, or all paths get caught by guards/lasers (soft-lock or forced capture).",
+        "visitedStates": 115,
+        "expandedStates": 115
+      }
+    },
+    {
+      "attempt": 5,
+      "staticIssues": [],
+      "preRepairFixes": [],
+      "ascii": "   012345678901\n 0 ############\n 1 #*......L~##\n 2 #.###~~~.~##\n 3 #.#.G...~..#\n 4 #.#.######.#\n 5 #.~~~~~S~~.#\n 6 #..........#\n 7 #~~~~~~~~~.#\n 8 ########E###\nLegend:\n# wall  . floor  ~ water  D vaultDoor  E exit\nP player  G guard  X laser  C camera  L loot  K key  S switch  * overlap",
+      "validator": {
+        "solvable": false,
+        "reason": "No safe solution found. The loot/exit may be unreachable, blocked by mechanics, or all paths get caught by guards/lasers (soft-lock or forced capture).",
+        "visitedStates": 115,
+        "expandedStates": 115
+      }
+    }
+  ],
+  "missingAssets": [
+    "guard",
+    "laser",
+    "laserOff",
+    "loot",
+    "player",
+    "switch",
+    "switchOff",
+    "tile.exit",
+    "tile.floor",
+    "tile.wall",
+    "tile.water"
+  ],
+  "final": {
+    "mechanicsPaths": []
+  },
+  "errors": [
+    "Builder failed after 5 attempt(s).",
+    "validator: No safe solution found. The loot/exit may be unreachable, blocked by mechanics, or all paths get caught by guards/lasers (soft-lock or forced capture). Player start is at (1,1); only 29 tile(s) are statically reachable (floor/exit flood-fill, water and vaultDoor block). Entities NOT reachable from the player start (static floor/exit flood-fill): guard 'guard1' at (4,3). Fix by opening a wall passage to the sealed area or moving the sealed loot/switch/exit into the reachable area; a switch that disables a hazard must be reachable BEFORE that hazard.",
+    "layout-unchanged: You returned the same tile grid as the previous failed attempt. You MUST change the tile grid (walls/floor/exit positions) to fix the error."
+  ]
+}

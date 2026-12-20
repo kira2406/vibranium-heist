@@ -1,0 +1,23 @@
+{
+  "updatedAt": "2026-12-20T03:20:50.106Z",
+  "levels": [
+    {
+      "id": "museum-heist-1",
+      "levelId": "museum-heist-1",
+      "planId": "museum-heist-1",
+      "decision": "DISCARD",
+      "overallScore": 67,
+      "metricsScore": 67,
+      "judgeScore": 66,
+      "difficultyEstimate": 2,
+      "requestedDifficulty": 3,
+      "mechanicCombo": [
+        "flooded-room",
+        "laser-grid",
+        "patrolling-guard"
+      ],
+      "solutionLength": 16,
+      "evaluatedAt": "2026-12-20T03:20:50.106Z"
+    }
+  ]
+}

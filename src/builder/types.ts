@@ -11,6 +11,10 @@ export interface BuilderInput {
   difficulty?: number;
   outDir?: string; // generated root (default: <repo>/generated)
   maxAttempts?: number;
+  /** Evaluator feedback for a revise round: seeded as attempt-1 errors, change only what they require. */
+  feedback?: string[];
+  /** Existing level to revise (sent to the LLM as the current level on attempt 1). */
+  initialLevel?: LevelDefinition;
 }
 
 export interface LevelDraftPoint {
