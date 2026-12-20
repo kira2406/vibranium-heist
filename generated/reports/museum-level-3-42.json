@@ -1,0 +1,98 @@
+{
+  "planId": "museum-level-3-42",
+  "levelId": "museum-level-3-42",
+  "status": "FAIL",
+  "theme": "museum",
+  "difficulty": 3,
+  "seed": 42,
+  "attempts": [
+    {
+      "attempt": 1,
+      "staticIssues": [
+        {
+          "path": "entities",
+          "message": "Level must contain exactly one player start (found 0)"
+        },
+        {
+          "path": "entities",
+          "message": "Level must contain exactly 1 player entity (found 0)"
+        }
+      ],
+      "preRepairFixes": [
+        "Moved entity 'artifact' from wall (6,5) to (6,4)"
+      ],
+      "ascii": "   012345678\n 0 #########\n 1 #G......#\n 2 #.~X~~..#\n 3 #.~~~~..#\n 4 #...SSL.#\n 5 #E#######\n 6 #########\nLegend:\n# wall  . floor  ~ water  D vaultDoor  E exit\nP player  G guard  X laser  C camera  L loot  K key  S switch  * overlap"
+    },
+    {
+      "attempt": 2,
+      "staticIssues": [
+        {
+          "path": "entities[3].props.controls",
+          "message": "Switch 'flood_switch' controls unknown entity ''"
+        }
+      ],
+      "preRepairFixes": [],
+      "ascii": "   012345678\n 0 #########\n 1 #P......#\n 2 #G~X~~..#\n 3 #.~~~~..#\n 4 #...SSL.#\n 5 #E#######\n 6 #########\nLegend:\n# wall  . floor  ~ water  D vaultDoor  E exit\nP player  G guard  X laser  C camera  L loot  K key  S switch  * overlap"
+    },
+    {
+      "attempt": 3,
+      "staticIssues": [
+        {
+          "path": "entities[3].props.controls",
+          "message": "Switch 'flood_switch' controls unknown entity ''"
+        }
+      ],
+      "preRepairFixes": [
+        "Set objectives.exit to exit tile (1,6)"
+      ],
+      "ascii": "   012345678\n 0 #########\n 1 #P......#\n 2 #G~X~~..#\n 3 #.~~S~..#\n 4 #....SL.#\n 5 #.#######\n 6 #E#######\nLegend:\n# wall  . floor  ~ water  D vaultDoor  E exit\nP player  G guard  X laser  C camera  L loot  K key  S switch  * overlap"
+    },
+    {
+      "attempt": 4,
+      "staticIssues": [
+        {
+          "path": "entities[3].props.controls",
+          "message": "Switch 'flood_switch' controls unknown entity ''"
+        }
+      ],
+      "preRepairFixes": [],
+      "ascii": "   012345678\n 0 #########\n 1 #P......#\n 2 #G~X~~..#\n 3 #.~~S~..#\n 4 #....SL.#\n 5 #.#######\n 6 #E#######\nLegend:\n# wall  . floor  ~ water  D vaultDoor  E exit\nP player  G guard  X laser  C camera  L loot  K key  S switch  * overlap"
+    },
+    {
+      "attempt": 5,
+      "staticIssues": [],
+      "preRepairFixes": [],
+      "ascii": "   012345678\n 0 #########\n 1 #P......#\n 2 #G~X~~..#\n 3 #.~~S~..#\n 4 #....SL.#\n 5 #.#######\n 6 #E#######\nLegend:\n# wall  . floor  ~ water  D vaultDoor  E exit\nP player  G guard  X laser  C camera  L loot  K key  S switch  * overlap",
+      "validator": {
+        "solvable": false,
+        "reason": "No safe solution found. The loot/exit may be unreachable, blocked by mechanics, or all paths get caught by guards/lasers (soft-lock or forced capture).",
+        "visitedStates": 103,
+        "expandedStates": 103
+      }
+    }
+  ],
+  "missingAssets": [
+    "guard",
+    "guard-01",
+    "laser",
+    "laser-01",
+    "laserOff",
+    "loot",
+    "player",
+    "switch",
+    "switchOff",
+    "tile.exit",
+    "tile.floor",
+    "tile.wall",
+    "tile.water",
+    "water-01"
+  ],
+  "final": {
+    "mechanicsPaths": []
+  },
+  "errors": [
+    "Builder failed after 5 attempt(s).",
+    "validator: No safe solution found. The loot/exit may be unreachable, blocked by mechanics, or all paths get caught by guards/lasers (soft-lock or forced capture).",
+    "layout-unchanged: You returned the same tile grid as the previous failed attempt. You MUST change the tile grid (walls/floor/exit positions) to fix the error."
+  ]
+}

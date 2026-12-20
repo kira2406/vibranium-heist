@@ -1,0 +1,72 @@
+{
+  "id": "museum-heist-1",
+  "title": "Museum Heist Level 1",
+  "story": "Infiltrate the museum to steal a priceless artifact while avoiding guards and traps.",
+  "chosenMechanics": [
+    "flooded-room",
+    "laser-grid",
+    "patrolling-guard"
+  ],
+  "newMechanics": [],
+  "layoutIdea": "Laser maze with flooded areas and patrolling guard routes.",
+  "layoutBrief": {
+    "rooms": [
+      {
+        "name": "Entrance Hall",
+        "purpose": "Start point and access to laser maze",
+        "contents": [
+          "guard"
+        ]
+      },
+      {
+        "name": "Laser Maze",
+        "purpose": "Navigate through lasers to reach the artifact",
+        "contents": [
+          "laser",
+          "flooded",
+          "artifact"
+        ]
+      },
+      {
+        "name": "Control Room",
+        "purpose": "Manage the switches for lasers and drainage",
+        "contents": [
+          "switch",
+          "switch"
+        ]
+      }
+    ],
+    "lootPlacements": [
+      "artifact"
+    ],
+    "exitPlacement": "Control Room",
+    "switchPlacements": [
+      "Drain Switch",
+      "Laser Switch"
+    ],
+    "guardPlacements": [
+      "Patrolling Guard"
+    ],
+    "laserPlacements": [
+      "Laser Grid"
+    ],
+    "intendedSolutionRoute": [
+      "Enter Entrance Hall",
+      "Avoid the patrolling guard",
+      "Toggle Laser Switch to disable lasers",
+      "Use Drain Switch to traverse flooded area",
+      "Collect artifact from Laser Maze",
+      "Exit via Control Room"
+    ]
+  },
+  "difficultyNotes": {
+    "targetDifficulty": 3,
+    "summary": "This level introduces multiple mechanics to navigate over a series of timed hazards and enemies.",
+    "factors": [
+      "Introducing water trapping mechanics",
+      "Adding patrolling guard",
+      "Complex laser navigation"
+    ]
+  },
+  "assetRequests": []
+}

@@ -10,6 +10,8 @@
     "validate": "bun run src/validator/cli.ts",
     "plan": "bun run src/planner/cli.ts",
     "plan:live": "bun run src/planner/cli.ts --live --theme museum --difficulty 3 --seed 42",
+    "build-level": "bun run src/builder/cli.ts",
+    "generate": "bun run src/generate/cli.ts",
     "test": "bun test"
   },
   "dependencies": {

@@ -212,6 +212,53 @@ interface LlmClient { generateJson(system, user, schema): Promise<unknown> }
 ```
 
 `OpenAiLlmClient` uses OpenAI Structured Outputs (`json_schema`, strict mode), includes the seed in prompt text, retries rate limits with backoff, and retries bad JSON once before failing clearly.
+
+## Game Engine Agent (plan -> validated level)
+
+The builder turns a validated `LevelPlan` into a real level file (`generated/levels/<id>.json`) and repairs it until the headless validator passes. It writes **data only** and does not change engine code.
+
+### Run
+
+Build a level from an existing plan:
+
+```bash
+bun run build-level -- --plan generated/plans/<id>.json
+```
+
+Generate plan + level in one go:
+
+```bash
+bun run generate -- --theme museum --difficulty 3 --seed 42
+```
+
+`generate` runs the planner, then the builder, and prints `PASS` or `FAIL` with the report path.
+
+### Outputs
+
+- `generated/levels/<id>.json` — the level (validated)
+- `generated/mechanics/<mechanicId>.json` — any new mechanics from the plan (written on success)
+- `generated/reports/<id>.json` — attempt log, validator results, final status
+
+### Builder pipeline
+
+1. Load the plan and validate it. Register/validate any new mechanics (primitives only, must have counter).
+2. Ask the LLM for a level draft (OpenAI Structured Outputs, strict draft schema) following the plan layout/route.
+3. Normalize draft to the real level schema and run static checks (schema, grid bounds, entity placement, player/loot/exit rules, switch targets, mechanic registration, asset ids).
+4. Run the existing headless validator (imported, not shelled out): loot reachable, exit reachable after loot, no soft locks, solvable without being caught.
+5. Check solution path length against difficulty range. If anything fails, send exact errors + current level JSON + ASCII grid back to the LLM and ask for a corrected full level. Max 5 repair attempts.
+6. On success, write level/mechanics/report. On failure, write a FAIL report.
+
+Difficulty solution-length ranges (actions, configurable in `src/builder/config.ts`): 1: 8–30, 2: 12–40, 3: 16–55, 4: 22–70, 5: 30–90.
+
+### Assets
+
+No sprites are generated. Missing asset ids are mapped to deterministic placeholders and listed in the report under `missingAssets` for a later asset agent.
+
+### Prompts/schemas
+
+- Builder prompt: `prompts/builder.md`
+- Strict draft schema (LLM wire format): `schemas/levelDraft.strict.schema.json`
+- Final level schema: `levels/level.schema.json`
 ## How to add a new mechanic (data-first)
 
 1. **Create a mechanic definition** in `mechanics/<id>.json` following `mechanics/mechanic.schema.json`.

@@ -1,0 +1,86 @@
+{
+  "id": "museum-level-3-42",
+  "title": "Museum Heist: Laser Barrier",
+  "story": "Infiltrate the museum and retrieve the prized artifact while avoiding guards, flooding, and laser traps.",
+  "chosenMechanics": [
+    "flooded-room",
+    "laser-grid",
+    "patrolling-guard"
+  ],
+  "newMechanics": [],
+  "layoutIdea": "linear hallway with obstacles and guards",
+  "layoutBrief": {
+    "rooms": [
+      {
+        "name": "Entry Hall",
+        "purpose": "Starting Area",
+        "contents": [
+          "guard"
+        ]
+      },
+      {
+        "name": "Laser Hallway",
+        "purpose": "Main passage with obstacles",
+        "contents": [
+          "laser",
+          "flooded room"
+        ]
+      },
+      {
+        "name": "Artifact Room",
+        "purpose": "Goal area with the loot",
+        "contents": [
+          "loot"
+        ]
+      }
+    ],
+    "lootPlacements": [
+      "Artifact"
+    ],
+    "exitPlacement": "Exit through the back door of the Artifact Room.",
+    "switchPlacements": [
+      "Flood Drain Switch",
+      "Laser Switch"
+    ],
+    "guardPlacements": [
+      "Patrol Guard On Path"
+    ],
+    "laserPlacements": [
+      "Active Laser Grid"
+    ],
+    "intendedSolutionRoute": [
+      "Enter Entry Hall",
+      "Avoid Patrolling Guard",
+      "Interact with Flood Drain Switch to drain water",
+      "Cross Laser Hallway after toggling Laser Switch",
+      "Retrieve Artifact",
+      "Escape through Exit"
+    ]
+  },
+  "difficultyNotes": {
+    "targetDifficulty": 3,
+    "summary": "Medium challenge with careful timing required to navigate hurdles and avoid detection.",
+    "factors": [
+      "Multiple mechanics interacting",
+      "Need for timing and observation",
+      "Spatial awareness required to navigate"
+    ]
+  },
+  "assetRequests": [
+    {
+      "id": "guard-01",
+      "name": "Museum Guard",
+      "description": "A guard that patrols a fixed path."
+    },
+    {
+      "id": "laser-01",
+      "name": "Laser Grid",
+      "description": "A row of damaging lasers that can be toggled off."
+    },
+    {
+      "id": "water-01",
+      "name": "Water Tile",
+      "description": "Water tiles that block player movement."
+    }
+  ]
+}

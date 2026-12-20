@@ -1,0 +1,76 @@
+{
+  "id": "museum-heist-level1",
+  "title": "Museum Heist: Security Breach",
+  "story": "Infiltrate the high-security museum to steal the priceless artifact while avoiding guards and disabling traps.",
+  "chosenMechanics": [
+    "flooded-room",
+    "laser-grid",
+    "patrolling-guard"
+  ],
+  "newMechanics": [],
+  "layoutIdea": "guarded corridor with flooded area and laser traps",
+  "layoutBrief": {
+    "rooms": [
+      {
+        "name": "Entrance Hall",
+        "purpose": "Entry Point",
+        "contents": [
+          "guard",
+          "laser",
+          "switch"
+        ]
+      },
+      {
+        "name": "Flooded Corridor",
+        "purpose": "Blocked Passage",
+        "contents": [
+          "water",
+          "switch"
+        ]
+      },
+      {
+        "name": "Artifact Room",
+        "purpose": "Loot Area",
+        "contents": [
+          "artifact"
+        ]
+      }
+    ],
+    "lootPlacements": [
+      "artifact"
+    ],
+    "exitPlacement": "Artifact Room",
+    "switchPlacements": [
+      "Entrance Hall"
+    ],
+    "guardPlacements": [
+      "Entrance Hall"
+    ],
+    "laserPlacements": [
+      "Entrance Hall"
+    ],
+    "intendedSolutionRoute": [
+      "Enter the Entrance Hall",
+      "Disable laser using switch",
+      "Cross laser tiles to reach Flooded Corridor",
+      "Activate switch to drain water",
+      "Cross drained corridor to Artifact Room"
+    ]
+  },
+  "difficultyNotes": {
+    "targetDifficulty": 3,
+    "summary": "Moderate difficulty with a mix of hazards and stealth mechanics.",
+    "factors": [
+      "Multiple mechanics interacting",
+      "Timed guard patrols",
+      "Environmental hazards"
+    ]
+  },
+  "assetRequests": [
+    {
+      "id": "artifact",
+      "name": "Priceless Artifact",
+      "description": "The main target of the heist, requires careful approach to retrieve."
+    }
+  ]
+}

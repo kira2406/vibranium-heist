@@ -1,0 +1,211 @@
+{
+  "planId": "museum-heist-1",
+  "levelId": "museum-heist-1",
+  "status": "PASS",
+  "theme": "museum",
+  "difficulty": 3,
+  "seed": 416383574,
+  "attempts": [
+    {
+      "attempt": 1,
+      "staticIssues": [],
+      "preRepairFixes": [
+        "Moved entity 'laser1' from wall tile (2,4) to (1,4)",
+        "Moved entity 'switch1' from wall tile (2,0) to (3,1)",
+        "Moved entity 'switch2' from wall tile (3,0) to (4,1)",
+        "Connectivity fix: opened wall tile (2,3) to connect sealed areas (now solvable in 22 actions)"
+      ],
+      "ascii": "   012345678\n 0 #########\n 1 #PGSSL.~#\n 2 #.####.~#\n 3 #......~#\n 4 #X#.###~#\n 5 #......E#\n 6 #########\nLegend:\n# wall  . floor  ~ water  D vaultDoor  E exit\nP player  G guard  X laser  C camera  L loot  K key  S switch  * overlap",
+      "validator": {
+        "solvable": true,
+        "reason": "Solvable in 22 action(s).",
+        "pathLength": 22,
+        "visitedStates": 87,
+        "expandedStates": 79
+      },
+      "solutionPath": [
+        {
+          "action": {
+            "type": "move",
+            "direction": "down"
+          },
+          "note": "Player moved down to (1,2)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "down"
+          },
+          "note": "Player moved down to (1,3)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "right"
+          },
+          "note": "Player moved right to (2,3)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "right"
+          },
+          "note": "Player moved right to (3,3)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "right"
+          },
+          "note": "Player moved right to (4,3)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "right"
+          },
+          "note": "Player moved right to (5,3)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "right"
+          },
+          "note": "Player moved right to (6,3)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "up"
+          },
+          "note": "Player moved up to (6,2)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "up"
+          },
+          "note": "Player moved up to (6,1)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "left"
+          },
+          "note": "Collected loot 'loot1'."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "right"
+          },
+          "note": "Player moved right to (6,1)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "down"
+          },
+          "note": "Player moved down to (6,2)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "down"
+          },
+          "note": "Player moved down to (6,3)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "left"
+          },
+          "note": "Player moved left to (5,3)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "left"
+          },
+          "note": "Player moved left to (4,3)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "left"
+          },
+          "note": "Player moved left to (3,3)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "down"
+          },
+          "note": "Player moved down to (3,4)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "down"
+          },
+          "note": "Player moved down to (3,5)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "right"
+          },
+          "note": "Player moved right to (4,5)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "right"
+          },
+          "note": "Player moved right to (5,5)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "right"
+          },
+          "note": "Player moved right to (6,5)."
+        },
+        {
+          "action": {
+            "type": "move",
+            "direction": "right"
+          },
+          "note": "Heist complete: loot secured and exit reached."
+        }
+      ],
+      "solutionRange": {
+        "min": 16,
+        "max": 55,
+        "ok": true
+      },
+      "dedupe": {
+        "hash": "b2ae844a",
+        "duplicate": false
+      }
+    }
+  ],
+  "missingAssets": [
+    "guard",
+    "laser",
+    "laserOff",
+    "loot",
+    "player",
+    "switch",
+    "switchOff",
+    "tile.exit",
+    "tile.floor",
+    "tile.wall",
+    "tile.water"
+  ],
+  "final": {
+    "levelPath": "/home/kira/vibranium-heist/generated/levels/museum-heist-1.json",
+    "mechanicsPaths": []
+  },
+  "errors": []
+}

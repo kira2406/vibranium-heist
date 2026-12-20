@@ -1,0 +1,211 @@
+{
+  "meta": {
+    "id": "museum-heist-1",
+    "theme": "museum",
+    "difficulty": 3,
+    "seed": 416383574,
+    "gridWidth": 9,
+    "gridHeight": 7,
+    "tileSize": 32
+  },
+  "tiles": [
+    [
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall"
+    ],
+    [
+      "wall",
+      "floor",
+      "floor",
+      "floor",
+      "floor",
+      "floor",
+      "floor",
+      "water",
+      "wall"
+    ],
+    [
+      "wall",
+      "floor",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "floor",
+      "water",
+      "wall"
+    ],
+    [
+      "wall",
+      "floor",
+      "floor",
+      "floor",
+      "floor",
+      "floor",
+      "floor",
+      "water",
+      "wall"
+    ],
+    [
+      "wall",
+      "floor",
+      "wall",
+      "floor",
+      "wall",
+      "wall",
+      "wall",
+      "water",
+      "wall"
+    ],
+    [
+      "wall",
+      "floor",
+      "floor",
+      "floor",
+      "floor",
+      "floor",
+      "floor",
+      "exit",
+      "wall"
+    ],
+    [
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall"
+    ]
+  ],
+  "entities": [
+    {
+      "id": "player",
+      "type": "player",
+      "x": 1,
+      "y": 1,
+      "props": {
+        "active": true
+      }
+    },
+    {
+      "id": "guard1",
+      "type": "guard",
+      "x": 2,
+      "y": 1,
+      "props": {
+        "facing": "down",
+        "path": [
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 3
+          }
+        ],
+        "visionRange": 1,
+        "active": true
+      }
+    },
+    {
+      "id": "laser1",
+      "type": "laser",
+      "x": 1,
+      "y": 4,
+      "props": {
+        "active": true,
+        "controls": [
+          "switch1"
+        ],
+        "controlsMechanic": "laser-grid"
+      }
+    },
+    {
+      "id": "loot1",
+      "type": "loot",
+      "x": 5,
+      "y": 1,
+      "props": {
+        "active": true
+      }
+    },
+    {
+      "id": "switch1",
+      "type": "switch",
+      "x": 3,
+      "y": 1,
+      "props": {
+        "active": true,
+        "controlsMechanic": "laser-grid",
+        "region": [
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch2",
+      "type": "switch",
+      "x": 4,
+      "y": 1,
+      "props": {
+        "active": true,
+        "controlsMechanic": "flooded-room",
+        "region": [
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 4
+          }
+        ]
+      }
+    }
+  ],
+  "mechanics": [
+    "flooded-room",
+    "laser-grid",
+    "patrolling-guard"
+  ],
+  "objectives": {
+    "steal": [
+      "loot1"
+    ],
+    "exit": {
+      "x": 7,
+      "y": 5
+    }
+  },
+  "assets": {
+    "guard": "#d64545",
+    "laser": "#ff4fd8",
+    "laserOff": "#7a4f73",
+    "loot": "#f2c14e",
+    "player": "#2f7df6",
+    "switch": "#7ed957",
+    "switchOff": "#5aa443",
+    "tile.exit": "#55cc66",
+    "tile.floor": "#c8c0b0",
+    "tile.wall": "#5a5a66",
+    "tile.water": "#3a8fd6"
+  }
+}

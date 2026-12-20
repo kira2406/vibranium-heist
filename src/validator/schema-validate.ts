@@ -49,12 +49,28 @@ export async function loadMechanicDefs(
 ): Promise<{ defs: MechanicDefinition[]; issues: ValidationIssue[] }> {
   const defs: MechanicDefinition[] = [];
   const issues: ValidationIssue[] = [];
-  const schemaPath = resolvePath(mechanicsDir, "mechanic.schema.json");
+  // Prefer schema next to mechanicsDir; also support generated/mechanics by falling back to repo mechanics schema.
+  const schemaCandidates = [
+    resolvePath(mechanicsDir, "mechanic.schema.json"),
+    resolvePath(process.cwd() + "/", "mechanics/mechanic.schema.json")
+  ];
+  let schemaPath = schemaCandidates[0];
+  for (const c of schemaCandidates) {
+    if (await fileExists(c)) { schemaPath = c; break; }
+  }
 
   for (const id of level.mechanics) {
-    const file = resolvePath(mechanicsDir, `${id}.json`);
-    if (!(await fileExists(file))) {
-      issues.push({ path: `mechanics/${id}`, message: `Mechanic definition file not found: ${file}` });
+    const candidates = [
+      resolvePath(mechanicsDir, `${id}.json`),
+      resolvePath(process.cwd() + "/", `generated/mechanics/${id}.json`),
+      resolvePath(process.cwd() + "/", `mechanics/${id}.json`)
+    ];
+    let file: string | undefined;
+    for (const c of candidates) {
+      if (await fileExists(c)) { file = c; break; }
+    }
+    if (!file) {
+      issues.push({ path: `mechanics/${id}`, message: `Mechanic definition file not found. Tried: ${candidates.join(", ")}` });
       continue;
     }
     let raw: unknown;

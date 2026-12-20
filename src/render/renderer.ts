@@ -18,9 +18,16 @@ export interface BoardLayout {
 }
 
 export function getBoardLayout(canvas: HTMLCanvasElement, level: LevelDefinition, state: GameState): BoardLayout {
-  const tileSize = level.meta.tileSize;
   const width = state.width;
   const height = state.height;
+  // Display tile size fits the canvas, independent of meta.tileSize (generated
+  // levels may carry arbitrary values like 10 or 32). Falls back to meta.tileSize
+  // if the canvas has no size yet.
+  const fit =
+    canvas.width > 0 && canvas.height > 0
+      ? Math.floor(Math.min(canvas.width / width, canvas.height / height))
+      : level.meta.tileSize;
+  const tileSize = Math.max(8, fit || level.meta.tileSize);
   const pixelWidth = width * tileSize;
   const pixelHeight = height * tileSize;
   const ox = Math.floor((canvas.width - pixelWidth) / 2);

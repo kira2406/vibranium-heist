@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "id": "museum-heist-42",
+    "theme": "museum",
+    "difficulty": 3,
+    "seed": 42,
+    "gridWidth": 9,
+    "gridHeight": 7,
+    "tileSize": 10
+  },
+  "tiles": [
+    [
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall"
+    ],
+    [
+      "wall",
+      "floor",
+      "floor",
+      "floor",
+      "floor",
+      "floor",
+      "floor",
+      "floor",
+      "wall"
+    ],
+    [
+      "wall",
+      "floor",
+      "water",
+      "water",
+      "water",
+      "floor",
+      "wall",
+      "floor",
+      "wall"
+    ],
+    [
+      "wall",
+      "floor",
+      "water",
+      "water",
+      "water",
+      "floor",
+      "wall",
+      "floor",
+      "wall"
+    ],
+    [
+      "wall",
+      "floor",
+      "floor",
+      "floor",
+      "floor",
+      "floor",
+      "floor",
+      "floor",
+      "wall"
+    ],
+    [
+      "wall",
+      "exit",
+      "wall",
+      "floor",
+      "wall",
+      "wall",
+      "wall",
+      "floor",
+      "wall"
+    ],
+    [
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall"
+    ]
+  ],
+  "entities": [
+    {
+      "id": "drain-switch",
+      "type": "switch",
+      "x": 1,
+      "y": 1,
+      "props": {
+        "active": true,
+        "controls": [
+          "drain-switch"
+        ],
+        "controlsMechanic": "flooded-room",
+        "region": [
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 3
+          }
+        ],
+        "color": "#FF0000"
+      }
+    },
+    {
+      "id": "patrolling-guard",
+      "type": "guard",
+      "x": 4,
+      "y": 4,
+      "props": {
+        "facing": "left",
+        "path": [
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 5,
+            "y": 4
+          },
+          {
+            "x": 6,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "visionRange": 2,
+        "active": true,
+        "color": "#00FF00"
+      }
+    },
+    {
+      "id": "gallery-laser-grid",
+      "type": "laser",
+      "x": 4,
+      "y": 3,
+      "props": {
+        "active": true,
+        "controls": [
+          "gallery-laser-grid"
+        ],
+        "controlsMechanic": "laser-grid",
+        "color": "#FF00FF"
+      }
+    },
+    {
+      "id": "artifact",
+      "type": "loot",
+      "x": 5,
+      "y": 3,
+      "props": {
+        "active": true,
+        "color": "#FFD700"
+      }
+    },
+    {
+      "id": "player",
+      "type": "player",
+      "x": 1,
+      "y": 1,
+      "props": {
+        "active": true,
+        "color": "#2F7DF6"
+      }
+    }
+  ],
+  "mechanics": [
+    "flooded-room",
+    "laser-grid",
+    "patrolling-guard"
+  ],
+  "objectives": {
+    "steal": [
+      "artifact"
+    ],
+    "exit": {
+      "x": 1,
+      "y": 5
+    }
+  },
+  "assets": {
+    "drain-switch": "Switch to drain the flooded chamber.",
+    "gallery-laser-grid": "Active lasers that damage upon contact.",
+    "patrolling-guard": "Guard that moves and catches players in sight.",
+    "entity.camera": "placeholder:camera:#8888aa",
+    "entity.guard": "placeholder:guard:#d64545",
+    "entity.key": "placeholder:key:#f2e36a",
+    "entity.laser": "placeholder:laser:#ff4fd8",
+    "entity.loot": "placeholder:loot:#f2c14e",
+    "entity.player": "placeholder:player:#2f7df6",
+    "entity.switch": "placeholder:switch:#7ed957",
+    "tile.exit": "placeholder:exit:#55cc66",
+    "tile.floor": "placeholder:floor:#c8c0b0",
+    "tile.vaultDoor": "placeholder:vaultDoor:#8a6a3a",
+    "tile.wall": "placeholder:wall:#5a5a66",
+    "tile.water": "placeholder:water:#3a8fd6"
+  }
+}

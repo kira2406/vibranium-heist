@@ -1,0 +1,88 @@
+{
+  "id": "museum-level-1",
+  "title": "Heist at the Museum",
+  "story": "You must sneak through the museum to steal the priceless artifact hidden in the exhibit while avoiding guards and traps.",
+  "chosenMechanics": [
+    "flooded-room",
+    "laser-grid",
+    "patrolling-guard"
+  ],
+  "newMechanics": [],
+  "layoutIdea": "complex interleaved layout with multiple obstacles",
+  "layoutBrief": {
+    "rooms": [
+      {
+        "name": "Entrance Hall",
+        "purpose": "Start point for players, noise distractions available.",
+        "contents": [
+          "flooded-room"
+        ]
+      },
+      {
+        "name": "Laser Corridor",
+        "purpose": "Obstacle that must be navigated through laser grid.",
+        "contents": [
+          "laser-grid"
+        ]
+      },
+      {
+        "name": "Guard Patrol Zone",
+        "purpose": "Area with patrolling guards and artifacts to grab.",
+        "contents": [
+          "patrolling-guard"
+        ]
+      }
+    ],
+    "lootPlacements": [
+      "priceless artifact"
+    ],
+    "exitPlacement": "Exhibit Exit",
+    "switchPlacements": [
+      "drain switch",
+      "laser switch"
+    ],
+    "guardPlacements": [
+      "guard1",
+      "guard2"
+    ],
+    "laserPlacements": [
+      "laser1",
+      "laser2"
+    ],
+    "intendedSolutionRoute": [
+      "Start at Entrance Hall",
+      "Interact with drain switch to clear flooded room",
+      "Move through clear floor tiles to Laser Corridor",
+      "Toggle laser switch to disable lasers",
+      "Cross through now-disabled laser grid",
+      "Avoid the guard by timing movements to stay out of line of sight",
+      "Reach the priceless artifact and exit through Exhibit Exit"
+    ]
+  },
+  "difficultyNotes": {
+    "targetDifficulty": 3,
+    "summary": "This level combines moving hazards with environmental obstacles, requiring careful timing and strategy.",
+    "factors": [
+      "Multiple mechanics interacting together",
+      "Need for stealth and timing",
+      "Presence of dynamic enemies"
+    ]
+  },
+  "assetRequests": [
+    {
+      "id": "flooded-switch",
+      "name": "Drain Switch",
+      "description": "A switch that drains flooded areas to create new paths."
+    },
+    {
+      "id": "laser-switch",
+      "name": "Laser Toggle Switch",
+      "description": "A switch that can turn lasers off when activated."
+    },
+    {
+      "id": "guard-patrol-path",
+      "name": "Guard Patrol Path",
+      "description": "Path that guards move along, creating strategic areas for player navigation."
+    }
+  ]
+}
